@@ -48,7 +48,7 @@ code{background:#eef;padding:2px 6px;border-radius:6px;word-break:break-all}
 <div id="app" hidden>
   <div class="card">
     <h2>My video boxes</h2>
-    <div id="boxList"></div>
+    <div id="boxList"><p class="muted">Loading your boxes…</p></div>
     <div class="row"><input id="newBoxName" placeholder="New box name (e.g. Brother's kid)">
     <button id="createBox">+ Create box</button></div>
   </div>
@@ -175,9 +175,24 @@ function showApp(){ $("loginCard").hidden=true; $("app").hidden=false;
 $("signOut").addEventListener("click", function(){
   token=""; myEmail=""; sessionStorage.removeItem("vb-token");
   sessionStorage.removeItem("vb-email"); location.reload(); });
-function loadBoxes(){
+function loadBoxes(retry){
+  var cached=localStorage.getItem("vb-boxes-cache");
+  if(cached && !boxes.length){ try{ boxes=JSON.parse(cached); renderBoxList(); }catch(e){} }
+  else if(!boxes.length) $("boxList").innerHTML='<p class="muted">Loading your boxes…</p>';
   return api("listBoxes").then(function(d){
     boxes = d.boxes; myEmail = d.email; $("who").textContent = myEmail;
+    localStorage.setItem("vb-boxes-cache", JSON.stringify(boxes));
+    renderBoxList();
+  }).catch(function(e){
+    if(!retry && /token|auth|sign|expired|invalid/i.test(e.message)){
+      $("boxList").innerHTML='<p class="err">Session expired — tap Sign in again above, no need to sign out.</p>';
+      $("loginCard").hidden=false; initGoogle(); return;
+    }
+    if(!retry){ setTimeout(function(){loadBoxes(true);},1500); return; }
+    $("boxList").innerHTML='<p class="err">Could not load boxes: '+esc(e.message)+' <button class="secondary" onclick="loadBoxes()">Retry</button></p>';
+  });
+}
+function renderBoxList(){
     $("boxList").innerHTML = boxes.length ? boxes.map(function(b){
       return '<button class="boxbtn'+(b.boxId===currentBoxId?" on":"")+'" data-box="'+esc(b.boxId)+'">'
         + "<strong>"+esc(b.name)+"</strong> · "+esc(b.role)
@@ -185,7 +200,6 @@ function loadBoxes(){
     }).join("") : '<p class="muted">No boxes yet — create your first below.</p>';
     Array.prototype.forEach.call($("boxList").querySelectorAll("[data-box]"), function(b){
       b.addEventListener("click", function(){ openBox(b.getAttribute("data-box")); }); });
-  }).catch(function(e){ toast(e.message, true); });
 }
 $("createBox").addEventListener("click", function(){
   busy(this, function(){
