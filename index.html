@@ -1811,7 +1811,7 @@ function vbMinutesTick(){
     vbWatchedMs+=delta;
     try{ localStorage.setItem(vbDayKey(), String(vbTodayMs()+delta)); }catch(e){}
   }
-  var daily=Number(VB_SETTINGS.dailyMinutes)||0, session=Number(VB_SETTINGS.sessionMinutes)||0;
+  var daily=(Number(VB_SETTINGS.dailyMinutes)||0)+((VB_SETTINGS.extraDate===new Date().toISOString().slice(0,10))?(Number(VB_SETTINGS.extraMinutes)||0):0), session=Number(VB_SETTINGS.sessionMinutes)||0;
   if((daily>0 && vbTodayMs()>=daily*60000) || (session>0 && vbWatchedMs>=session*60000)){
     vbMinutesLocked=true; try{ytCommand("pauseVideo");}catch(e){}
     $("minutesOverlay").hidden=false;

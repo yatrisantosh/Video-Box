@@ -102,6 +102,9 @@ code{background:#eef;padding:2px 6px;border-radius:6px;word-break:break-all}
       <label class="check"><input type="checkbox" id="s_questionGate"> Question gate on open</label>
       <div><label>Questions per open (1–5)</label>
       <input type="number" id="s_questionsPerOpen" min="1" max="5" style="max-width:160px"></div>
+      <p class="muted">Quick daily limit:</p><div id="dailyPresets"></div>
+      <p class="muted">Extra time today only (resets tomorrow): <strong id="extraToday">0</strong> min</p>
+      <div><button class="secondary" data-extra="15">+15 today</button> <button class="secondary" data-extra="30">+30 today</button> <button class="secondary" data-extra="-15">-15 today</button></div>
       <button id="saveSettings">Save controls</button>
     </div>
     <div class="card">
@@ -240,6 +243,7 @@ function renderEditor(){
   var s = d.settings || {};
   ["dailyMinutes","sessionMinutes","eyeEveryMinutes","eyeBreakSeconds","questionsPerOpen"]
     .forEach(function(k){ $("s_"+k).value = s[k] != null ? s[k] : ""; });
+  $("extraToday").textContent=(d.settings&&d.settings.extraDate===new Date().toISOString().slice(0,10))?(Number(d.settings.extraMinutes)||0):0;
   ["eyeEnabled","shortsEnabled","searchEnabled","autoplayNext","questionGate"]
     .forEach(function(k){ $("s_"+k).checked = !!s[k]; });
   $("qCount").textContent = (d.questions||[]).length;
@@ -317,12 +321,12 @@ $("deleteBox").addEventListener("click", function(){
 $("addVideo").addEventListener("click", function(){
   busy(this, function(){ return api("addVideo",
     {boxId:currentBoxId, url:$("videoUrl").value.trim(), cat:$("catInput").value.trim()})
-    .then(function(d){ toast(d.added ? "Added: "+d.title : "Already in box");
+    .then(function(d){ toast(d.added ? "Added: "+d.title : "⚠️ Video already exists in this box: "+d.title);
       $("videoUrl").value=""; return openBox(currentBoxId); }); }); });
 $("addChannel").addEventListener("click", function(){
   busy(this, function(){ return api("addChannel",
     {boxId:currentBoxId, url:$("channelUrl").value.trim(), cat:$("catInput").value.trim()})
-    .then(function(d){ toast(d.channel+": "+d.videosAdded+" videos added");
+    .then(function(d){ toast(d.videosAdded? d.channel+": "+d.videosAdded+" new videos added (already-imported skipped)" : d.channel+": no new videos — all already in box");
       $("channelUrl").value=""; return openBox(currentBoxId); }); }); });
 $("import298").addEventListener("click", function(){
   busy(this, function(){
@@ -337,6 +341,13 @@ $("importQuestions").addEventListener("click", function(){
       .then(function(qs){ return api("saveQuestions",{boxId:currentBoxId, questions:qs}); })
       .then(function(d){ toast(d.count+" questions imported ⭐");
         return openBox(currentBoxId); }); }); });
+[0,30,45,60,90,120].forEach(function(m){var b=document.createElement("button");b.className="secondary";b.textContent=m?m+" min/day":"No limit";b.onclick=function(){$("s_dailyMinutes").value=m;};$("dailyPresets").appendChild(b);});
+Array.prototype.forEach.call(document.querySelectorAll("[data-extra]"),function(b){b.onclick=function(){
+  var today=new Date().toISOString().slice(0,10), cur=(currentData.settings&&currentData.settings.extraDate===today)?Number(currentData.settings.extraMinutes)||0:0;
+  var next=Math.max(0,cur+Number(b.getAttribute("data-extra")));
+  api("updateSettings",{boxId:currentBoxId,settings:Object.assign({},currentData.settings,{extraDate:today,extraMinutes:next})})
+   .then(function(){currentData.settings.extraDate=today;currentData.settings.extraMinutes=next;$("extraToday").textContent=next;toast("Today: +"+next+" extra minutes ⭐");});
+};});
 $("saveSettings").addEventListener("click", function(){
   var s = {};
   ["dailyMinutes","sessionMinutes","eyeEveryMinutes","eyeBreakSeconds","questionsPerOpen"]
