@@ -82,11 +82,11 @@ code{background:#eef;padding:2px 6px;border-radius:6px;word-break:break-all}
       <p class="muted">Channel videos are pulled server-side from the channel RSS feed;
       live/Shorts/prank-style titles are filtered. Use Refresh on a channel for newer uploads.</p>
     </div>
-    <div class="card"><h2>Channels (<span id="chanCount">0</span>)</h2><div id="chanList"></div></div>
+    <div class="card"><h2>Channels (<span id="chanCount">0</span>)</h2><input id="chanFilter" placeholder="Search / filter channels…"><div id="chanList"></div></div>
     <div class="card"><h2>Videos (<span id="vidCount">0</span>)</h2>
       <input id="vidFilter" placeholder="Filter videos…"><div id="vidList"></div></div>
     <div class="card">
-      <h2>Controls</h2>
+      <h2>Controls &amp; timing</h2><p class="muted">Timing for the child box: daily total, per-session limit, eye-break interval. 0 = no limit.</p>
       <div class="row">
         <div><label>Daily minutes (0 = no limit)</label><input type="number" id="s_dailyMinutes" min="0"></div>
         <div><label>Session minutes (0 = no limit)</label><input type="number" id="s_sessionMinutes" min="0"></div>
@@ -199,23 +199,29 @@ function openBox(boxId){
     currentData = d; renderEditor(); loadBoxes();
   }).catch(function(e){ toast(e.message, true); });
 }
-function childLink(){ return location.origin + "/youtube/?box=" + currentBoxId; }
+function childLink(){ return location.origin + location.pathname.replace(/admin\/?$/,"") + "?box=" + currentBoxId; }
 function renderEditor(){
   var d = currentData; if(!d) return;
   $("editor").hidden = false;
   $("edTitle").textContent = d.name + " (" + d.role + ")";
   $("renameInput").value = d.name;
   $("childLink").textContent = childLink();
-  $("catList").innerHTML = (d.categories||[]).map(function(c){
+  var defaultCats=["Space","Engineering","Earth","Math & Learning","Origami","Stories","Movement","Nepali","English","Science","Animals","Human Body","Geography","History","Art","Music","Coding","Health","General Knowledge"];
+  var allCats=[...new Set(defaultCats.concat(d.categories||[]))].sort();
+  $("catList").innerHTML = allCats.map(function(c){
     return '<option value="'+esc(c)+'">'; }).join("");
-  var chans = d.channelRows || [];
-  $("chanCount").textContent = chans.length;
-  $("chanList").innerHTML = chans.length ? chans.map(function(c){
-    return '<div class="item"><div class="grow"><div class="t">'+esc(c.name)+'</div>'
-      + '<div class="muted">'+esc(c.cat||"")+'</div></div>'
-      + (c.channelId ? '<button class="secondary" data-refresh="'+esc(c.channelId)+'">Refresh</button>' : '')
-      + '<button class="danger" data-delchan="'+esc(c.channelId||c.name)+'">Remove</button></div>';
-  }).join("") : '<p class="muted">No channels yet.</p>';
+  // dedupe + alphabetical
+  var seenV={}, seenC={};
+  d.videos=(d.videos||[]).filter(function(v){ if(seenV[v.id])return false; seenV[v.id]=1; return true; })
+    .sort(function(a,b){return (a.title||"").localeCompare(b.title||"");});
+  d.channelRows=(d.channelRows||[]).filter(function(c){ var k=(c.channelId||c.name||"").toLowerCase(); if(seenC[k])return false; seenC[k]=1; return true; })
+    .sort(function(a,b){return (a.name||"").localeCompare(b.name||"");});
+  var imported298=(d.videos||[]).length>=250, importedQ=(d.questions||[]).length>=100;
+  $("import298").disabled=imported298; $("import298").style.opacity=imported298?".45":"1";
+  $("import298").textContent=imported298?"✓ Imported 298 videos + 27 channels":"Import Urbar's 298 videos + 27 channels";
+  $("importQuestions").disabled=importedQ; $("importQuestions").style.opacity=importedQ?".45":"1";
+  $("importQuestions").textContent=importedQ?"✓ Imported 100 Nepali questions":"Import 100 Nepali questions";
+  renderChannels();
   renderVideos();
   var s = d.settings || {};
   ["dailyMinutes","sessionMinutes","eyeEveryMinutes","eyeBreakSeconds","questionsPerOpen"]
@@ -232,6 +238,18 @@ function renderEditor(){
       + '</div>'; }).join("");
   bindListButtons();
 }
+function renderChannels(){
+  var d=currentData, f=($("chanFilter").value||"").toLowerCase();
+  var chans=(d.channelRows||[]).filter(function(c){return !f||(c.name+" "+(c.cat||"")).toLowerCase().indexOf(f)>=0;});
+  $("chanCount").textContent=(d.channelRows||[]).length;
+  $("chanList").innerHTML=chans.length?chans.map(function(c){
+    return '<div class="item"><div class="grow"><div class="t">'+esc(c.name)+'</div>'
+      +'<div class="muted">'+esc(c.cat||"")+'</div></div>'
+      +(c.channelId?'<button class="secondary" data-refresh="'+esc(c.channelId)+'">Refresh</button>':'')
+      +'<button class="danger" data-delchan="'+esc(c.channelId||c.name)+'">Remove</button></div>';
+  }).join(""):'<p class="muted">No channels match.</p>';
+  bindListButtons();
+}
 function renderVideos(){
   var d = currentData, f = ($("vidFilter").value||"").toLowerCase();
   var vids = (d.videos||[]).filter(function(v){
@@ -246,6 +264,7 @@ function renderVideos(){
   bindListButtons();
 }
 $("vidFilter").addEventListener("input", renderVideos);
+$("chanFilter").addEventListener("input", renderChannels);
 function bindListButtons(){
   Array.prototype.forEach.call(document.querySelectorAll("[data-delvid]"), function(b){
     b.onclick = function(){ busy(b, function(){
