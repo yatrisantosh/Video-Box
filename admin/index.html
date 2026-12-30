@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Box Admin</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7fb;color:#16181d}
+header{background:#111;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .logo{background:#f00;color:#fff;border-radius:8px;padding:4px 10px;font-weight:700}
+main{max-width:960px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:16px;padding:18px;margin:0 0 16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h2{margin:0 0 12px;font-size:19px}h3{margin:18px 0 8px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #ccd;border-radius:10px;font-size:15px;margin:4px 0 10px}
+button{background:#111;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-size:15px;cursor:pointer}
+button.secondary{background:#e8eaf2;color:#111}button.danger{background:#c62828}
+button:disabled{opacity:.5}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}
+.row button{flex:0 0 auto}.muted{color:#667;font-size:14px}.err{color:#c62828}
+label{font-size:14px;font-weight:600}.check{display:flex;align-items:center;gap:8px;font-weight:500;margin:8px 0}
+.check input{width:auto;margin:0}
+.item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eef}
+.item img{width:96px;border-radius:8px}.item .grow{flex:1;min-width:0}
+.item .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.boxbtn{display:block;width:100%;text-align:left;background:#f4f6ff;color:#111;border:2px solid #d0d7ff;margin:0 0 10px;border-radius:14px;padding:14px}
+.boxbtn.on{border-color:#111;background:#fff}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:999px;display:none;max-width:92%;z-index:50}
+code{background:#eef;padding:2px 6px;border-radius:6px;word-break:break-all}
+</style>
+</head>
+<body>
+<header><span class="logo">▶</span><strong>Video Box Admin</strong>
+<span id="who" style="color:#bbb;font-size:14px"></span>
+<span style="flex:1"></span><button class="secondary" id="signOut" hidden>Sign out</button></header>
+<main>
+<div class="card" id="configWarn" hidden>
+  <h2>⚙️ One-time setup needed</h2>
+  <p>Paste your <code>API_URL</code> and <code>CLIENT_ID</code> into the
+  <code>VB_CONFIG</code> block in this page's script (and the same in
+  <code>/youtube/index.html</code>). Full steps are in <code>SETUP.md</code>.</p>
+</div>
+<div class="card" id="loginCard">
+  <h2>Sign in with Gmail</h2>
+  <p class="muted">Each Gmail manages its own video boxes. Boxes can be
+  transferred to another Gmail when ready.</p>
+  <div id="gbtn"></div><p id="loginMsg" class="err"></p>
+</div>
+<div id="app" hidden>
+  <div class="card">
+    <h2>My video boxes</h2>
+    <div id="boxList"></div>
+    <div class="row"><input id="newBoxName" placeholder="New box name (e.g. Brother's kid)">
+    <button id="createBox">+ Create box</button></div>
+  </div>
+  <div id="editor" hidden>
+    <div class="card">
+      <h2 id="edTitle">Box</h2>
+      <p class="muted">Child link (open once on the child's device, then install):<br>
+      <code id="childLink"></code></p>
+      <div class="row">
+        <button class="secondary" id="copyLink">Copy child link</button>
+        <button class="secondary" id="duplicateBox">Duplicate box</button>
+        <button class="danger" id="deleteBox">Delete box</button>
+      </div>
+      <h3>Rename</h3>
+      <div class="row"><input id="renameInput"><button id="renameBtn">Rename</button></div>
+    </div>
+    <div class="card">
+      <h2>Add content</h2>
+      <label>Category for new items</label>
+      <input id="catInput" list="catList" value="Space"><datalist id="catList"></datalist>
+      <label>YouTube video link</label>
+      <div class="row"><input id="videoUrl" placeholder="https://www.youtube.com/watch?v=…">
+      <button id="addVideo">Add video</button></div>
+      <label>YouTube channel link (adds latest ~10 suitable videos)</label>
+      <div class="row"><input id="channelUrl" placeholder="https://www.youtube.com/@channel">
+      <button id="addChannel">Add channel</button></div>
+      <div class="row">
+        <button class="secondary" id="import298">Import Urbar's 298 videos + 27 channels</button>
+        <button class="secondary" id="importQuestions">Import 100 Nepali questions</button>
+      </div>
+      <p class="muted">Channel videos are pulled server-side from the channel RSS feed;
+      live/Shorts/prank-style titles are filtered. Use Refresh on a channel for newer uploads.</p>
+    </div>
+    <div class="card"><h2>Channels (<span id="chanCount">0</span>)</h2><div id="chanList"></div></div>
+    <div class="card"><h2>Videos (<span id="vidCount">0</span>)</h2>
+      <input id="vidFilter" placeholder="Filter videos…"><div id="vidList"></div></div>
+    <div class="card">
+      <h2>Controls</h2>
+      <div class="row">
+        <div><label>Daily minutes (0 = no limit)</label><input type="number" id="s_dailyMinutes" min="0"></div>
+        <div><label>Session minutes (0 = no limit)</label><input type="number" id="s_sessionMinutes" min="0"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="s_eyeEnabled"> 20/20 eye break lock</label>
+      <div class="row">
+        <div><label>Eye break every (minutes)</label><input type="number" id="s_eyeEveryMinutes" min="1"></div>
+        <div><label>Eye break length (seconds)</label><input type="number" id="s_eyeBreakSeconds" min="5"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="s_shortsEnabled"> Shorts tab</label>
+      <label class="check"><input type="checkbox" id="s_searchEnabled"> Search bar</label>
+      <label class="check"><input type="checkbox" id="s_autoplayNext"> Autoplay next video</label>
+      <label class="check"><input type="checkbox" id="s_questionGate"> Question gate on open</label>
+      <div><label>Questions per open (1–5)</label>
+      <input type="number" id="s_questionsPerOpen" min="1" max="5" style="max-width:160px"></div>
+      <button id="saveSettings">Save controls</button>
+    </div>
+    <div class="card">
+      <h2>Questions (<span id="qCount">0</span>)</h2>
+      <p class="muted">JSON array. Each: {"q":"…","options":["…","…","…"],"answer":0,"cat":"…"}
+      — answer is the correct option index (0-based).</p>
+      <textarea id="qJson" rows="10" spellcheck="false"></textarea>
+      <button id="saveQuestions">Save questions</button>
+    </div>
+    <div class="card">
+      <h2>People &amp; transfer</h2>
+      <div id="memberList"></div>
+      <h3>Add editor (owner only)</h3>
+      <div class="row"><input id="memberEmail" placeholder="editor@gmail.com">
+      <button id="addMember">Add editor</button></div>
+      <h3>Transfer ownership (owner only)</h3>
+      <p class="muted">Prepare the box first, then transfer: the new Gmail becomes
+      owner and manages contents from then on.</p>
+      <div class="row"><input id="transferEmail" placeholder="brother@gmail.com">
+      <button id="transferBtn">Transfer box</button></div>
+      <label class="check"><input type="checkbox" id="keepEditor" checked>
+      Keep me as editor after transfer</label>
+    </div>
+  </div>
+</div>
+</main>
+<div id="toast"></div>
+<script>
+"use strict";
+/* CONFIG: paste after Apps Script deploy (see SETUP.md) */
+var VB_CONFIG = { API_URL: "https://script.google.com/macros/s/AKfycby9n4p4M7N-0uSl1ipR4VZDD0BccXDS8AaAdtikrcxBrMK-CxaL2qBekXdzZeDJxJ_J/exec", CLIENT_ID: "142628468981-p467n6ihvltoclfso7ogdp3rb23875rn.apps.googleusercontent.com" };
+var token = sessionStorage.getItem("vb-token") || "";
+var myEmail = sessionStorage.getItem("vb-email") || "";
+var boxes = [], currentBoxId = "", currentData = null;
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function toast(msg, isErr){ var t=$("toast"); t.textContent=msg;
+  t.style.background=isErr?"#c62828":"#111"; t.style.display="block";
+  setTimeout(function(){ t.style.display="none"; }, 3600); }
+function api(action, payload){
+  if(!VB_CONFIG.API_URL) return Promise.reject(new Error("API_URL not configured"));
+  var body = Object.assign({ action:action, token:token }, payload||{});
+  return fetch(VB_CONFIG.API_URL, { method:"POST",
+    headers:{ "Content-Type":"text/plain;charset=utf-8" },
+    body: JSON.stringify(body) })
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if(!d.ok) throw new Error(d.error||"Request failed"); return d; });
+}
+function busy(btn, fn){ btn.disabled=true;
+  return fn().catch(function(e){ toast(e.message, true); })
+    .finally(function(){ btn.disabled=false; }); }
+function onCredential(resp){
+  token = resp.credential;
+  try{ var p = JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));
+       myEmail = p.email || ""; }catch(e){ myEmail=""; }
+  sessionStorage.setItem("vb-token", token);
+  sessionStorage.setItem("vb-email", myEmail);
+  showApp(); loadBoxes();
+}
+function initGoogle(){
+  if(!VB_CONFIG.CLIENT_ID){ $("configWarn").hidden=false;
+    $("loginMsg").textContent="CLIENT_ID not configured yet — see SETUP.md."; return; }
+  if(!window.google || !google.accounts){ setTimeout(initGoogle, 300); return; }
+  google.accounts.id.initialize({ client_id: VB_CONFIG.CLIENT_ID, callback: onCredential });
+  google.accounts.id.renderButton($("gbtn"), { theme:"outline", size:"large", text:"signin_with" });
+  if(token){ showApp(); loadBoxes(); }
+}
+function showApp(){ $("loginCard").hidden=true; $("app").hidden=false;
+  $("signOut").hidden=false; $("who").textContent = myEmail; }
+$("signOut").addEventListener("click", function(){
+  token=""; myEmail=""; sessionStorage.removeItem("vb-token");
+  sessionStorage.removeItem("vb-email"); location.reload(); });
+function loadBoxes(){
+  return api("listBoxes").then(function(d){
+    boxes = d.boxes; myEmail = d.email; $("who").textContent = myEmail;
+    $("boxList").innerHTML = boxes.length ? boxes.map(function(b){
+      return '<button class="boxbtn'+(b.boxId===currentBoxId?" on":"")+'" data-box="'+esc(b.boxId)+'">'
+        + "<strong>"+esc(b.name)+"</strong> · "+esc(b.role)
+        + (b.role!=="owner" ? " · owner: "+esc(b.ownerEmail) : "") + "</button>";
+    }).join("") : '<p class="muted">No boxes yet — create your first below.</p>';
+    Array.prototype.forEach.call($("boxList").querySelectorAll("[data-box]"), function(b){
+      b.addEventListener("click", function(){ openBox(b.getAttribute("data-box")); }); });
+  }).catch(function(e){ toast(e.message, true); });
+}
+$("createBox").addEventListener("click", function(){
+  busy(this, function(){
+    return api("createBox", { name: $("newBoxName").value.trim() || "My Video Box" })
+      .then(function(d){ $("newBoxName").value=""; toast("Box created ⭐");
+        return loadBoxes().then(function(){ openBox(d.boxId); }); }); });
+});
+function openBox(boxId){
+  currentBoxId = boxId;
+  return api("getBoxAdmin", { boxId: boxId }).then(function(d){
+    currentData = d; renderEditor(); loadBoxes();
+  }).catch(function(e){ toast(e.message, true); });
+}
+function childLink(){ return location.origin + "/youtube/?box=" + currentBoxId; }
+function renderEditor(){
+  var d = currentData; if(!d) return;
+  $("editor").hidden = false;
+  $("edTitle").textContent = d.name + " (" + d.role + ")";
+  $("renameInput").value = d.name;
+  $("childLink").textContent = childLink();
+  $("catList").innerHTML = (d.categories||[]).map(function(c){
+    return '<option value="'+esc(c)+'">'; }).join("");
+  var chans = d.channelRows || [];
+  $("chanCount").textContent = chans.length;
+  $("chanList").innerHTML = chans.length ? chans.map(function(c){
+    return '<div class="item"><div class="grow"><div class="t">'+esc(c.name)+'</div>'
+      + '<div class="muted">'+esc(c.cat||"")+'</div></div>'
+      + (c.channelId ? '<button class="secondary" data-refresh="'+esc(c.channelId)+'">Refresh</button>' : '')
+      + '<button class="danger" data-delchan="'+esc(c.channelId||c.name)+'">Remove</button></div>';
+  }).join("") : '<p class="muted">No channels yet.</p>';
+  renderVideos();
+  var s = d.settings || {};
+  ["dailyMinutes","sessionMinutes","eyeEveryMinutes","eyeBreakSeconds","questionsPerOpen"]
+    .forEach(function(k){ $("s_"+k).value = s[k] != null ? s[k] : ""; });
+  ["eyeEnabled","shortsEnabled","searchEnabled","autoplayNext","questionGate"]
+    .forEach(function(k){ $("s_"+k).checked = !!s[k]; });
+  $("qCount").textContent = (d.questions||[]).length;
+  $("qJson").value = JSON.stringify(d.questions||[], null, 1);
+  $("memberList").innerHTML = (d.members||[]).map(function(m){
+    return '<div class="item"><div class="grow"><div class="t">'+esc(m.email)+'</div>'
+      + '<div class="muted">'+esc(m.role)+'</div></div>'
+      + (d.role==="owner" && m.email!==myEmail
+          ? '<button class="danger" data-delmember="'+esc(m.email)+'">Remove</button>' : '')
+      + '</div>'; }).join("");
+  bindListButtons();
+}
+function renderVideos(){
+  var d = currentData, f = ($("vidFilter").value||"").toLowerCase();
+  var vids = (d.videos||[]).filter(function(v){
+    return !f || (v.title+" "+v.channel+" "+v.cat).toLowerCase().indexOf(f) >= 0; });
+  $("vidCount").textContent = (d.videos||[]).length;
+  $("vidList").innerHTML = vids.slice(0,300).map(function(v){
+    return '<div class="item"><img loading="lazy" src="https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg" alt="">'
+      + '<div class="grow"><div class="t">'+esc(v.title)+'</div>'
+      + '<div class="muted">'+esc(v.channel||"")+' · '+esc(v.cat||"")+'</div></div>'
+      + '<button class="danger" data-delvid="'+esc(v.id)+'">Remove</button></div>';
+  }).join("") || '<p class="muted">No videos match.</p>';
+  bindListButtons();
+}
+$("vidFilter").addEventListener("input", renderVideos);
+function bindListButtons(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-delvid]"), function(b){
+    b.onclick = function(){ busy(b, function(){
+      return api("removeVideo",{boxId:currentBoxId,videoId:b.getAttribute("data-delvid")})
+        .then(function(){ toast("Video removed"); return openBox(currentBoxId); }); }); }; });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-delchan]"), function(b){
+    b.onclick = function(){ if(!confirm("Remove this channel and its videos from the box?")) return;
+      busy(b, function(){
+        return api("removeChannel",{boxId:currentBoxId,channelId:b.getAttribute("data-delchan")})
+          .then(function(){ toast("Channel removed"); return openBox(currentBoxId); }); }); }; });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-refresh]"), function(b){
+    b.onclick = function(){ busy(b, function(){
+      return api("refreshChannel",{boxId:currentBoxId,channelId:b.getAttribute("data-refresh")})
+        .then(function(d){ toast(d.videosAdded+" new videos added"); return openBox(currentBoxId); }); }); }; });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-delmember]"), function(b){
+    b.onclick = function(){ busy(b, function(){
+      return api("removeMember",{boxId:currentBoxId,memberEmail:b.getAttribute("data-delmember")})
+        .then(function(){ toast("Member removed"); return openBox(currentBoxId); }); }); }; });
+}
+$("copyLink").addEventListener("click", function(){
+  navigator.clipboard.writeText(childLink()).then(function(){ toast("Child link copied"); }); });
+$("renameBtn").addEventListener("click", function(){
+  busy(this, function(){ return api("renameBox",
+    {boxId:currentBoxId, name:$("renameInput").value.trim()})
+    .then(function(){ toast("Renamed"); return openBox(currentBoxId); }); }); });
+$("duplicateBox").addEventListener("click", function(){
+  busy(this, function(){ return api("duplicateBox",
+    {boxId:currentBoxId, name:(currentData.name||"Box")+" copy"})
+    .then(function(d){ toast("Duplicated ⭐"); return loadBoxes()
+      .then(function(){ openBox(d.boxId); }); }); }); });
+$("deleteBox").addEventListener("click", function(){
+  if(!confirm("Delete this box forever? Videos/settings/questions go with it.")) return;
+  busy(this, function(){ return api("deleteBox",{boxId:currentBoxId})
+    .then(function(){ toast("Box deleted"); currentBoxId="";
+      $("editor").hidden=true; return loadBoxes(); }); }); });
+$("addVideo").addEventListener("click", function(){
+  busy(this, function(){ return api("addVideo",
+    {boxId:currentBoxId, url:$("videoUrl").value.trim(), cat:$("catInput").value.trim()})
+    .then(function(d){ toast(d.added ? "Added: "+d.title : "Already in box");
+      $("videoUrl").value=""; return openBox(currentBoxId); }); }); });
+$("addChannel").addEventListener("click", function(){
+  busy(this, function(){ return api("addChannel",
+    {boxId:currentBoxId, url:$("channelUrl").value.trim(), cat:$("catInput").value.trim()})
+    .then(function(d){ toast(d.channel+": "+d.videosAdded+" videos added");
+      $("channelUrl").value=""; return openBox(currentBoxId); }); }); });
+$("import298").addEventListener("click", function(){
+  busy(this, function(){
+    return fetch("../catalogue.json").then(function(r){ return r.json(); })
+      .then(function(cat){ return api("importVideos",
+        {boxId:currentBoxId, videos:cat.videos, channels:cat.channels}); })
+      .then(function(d){ toast(d.imported+" videos imported ⭐");
+        return openBox(currentBoxId); }); }); });
+$("importQuestions").addEventListener("click", function(){
+  busy(this, function(){
+    return fetch("../questions-100.json").then(function(r){ return r.json(); })
+      .then(function(qs){ return api("saveQuestions",{boxId:currentBoxId, questions:qs}); })
+      .then(function(d){ toast(d.count+" questions imported ⭐");
+        return openBox(currentBoxId); }); }); });
+$("saveSettings").addEventListener("click", function(){
+  var s = {};
+  ["dailyMinutes","sessionMinutes","eyeEveryMinutes","eyeBreakSeconds","questionsPerOpen"]
+    .forEach(function(k){ s[k] = Number($("s_"+k).value) || 0; });
+  ["eyeEnabled","shortsEnabled","searchEnabled","autoplayNext","questionGate"]
+    .forEach(function(k){ s[k] = $("s_"+k).checked; });
+  busy(this, function(){ return api("updateSettings",{boxId:currentBoxId, settings:s})
+    .then(function(){ toast("Controls saved ⭐"); }); }); });
+$("saveQuestions").addEventListener("click", function(){
+  var qs; try{ qs = JSON.parse($("qJson").value); }
+  catch(e){ toast("Questions JSON is invalid: "+e.message, true); return; }
+  busy(this, function(){ return api("saveQuestions",{boxId:currentBoxId, questions:qs})
+    .then(function(d){ toast(d.count+" questions saved ⭐");
+      return openBox(currentBoxId); }); }); });
+$("addMember").addEventListener("click", function(){
+  busy(this, function(){ return api("addMember",
+    {boxId:currentBoxId, memberEmail:$("memberEmail").value.trim(), role:"editor"})
+    .then(function(){ toast("Editor added"); $("memberEmail").value="";
+      return openBox(currentBoxId); }); }); });
+$("transferBtn").addEventListener("click", function(){
+  var to = $("transferEmail").value.trim();
+  if(!confirm("Transfer ownership of this box to "+to+"? They will manage it from then on.")) return;
+  busy(this, function(){ return api("transfer",
+    {boxId:currentBoxId, newOwnerEmail:to, keepEditor:$("keepEditor").checked})
+    .then(function(){ toast("Transferred to "+to+" ⭐"); return openBox(currentBoxId); }); }); });
+initGoogle();
+</script>
+</body>
+</html>

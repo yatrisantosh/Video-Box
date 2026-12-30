@@ -1,0 +1,1907 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="YouTube">
+<meta name="application-name" content="YouTube">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ffffff'/%3E%3Crect x='8' y='22' width='84' height='56' rx='13' fill='%23ff0000'/%3E%3Cpath d='M42 36v28l24-14z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAALf0lEQVR4nO3da4gV9R/H8c9c1kuppUWuuxos5RKmpV3Q2IISjOofQoVQGkRZRD7SeiCL5CUKV9LM7EKolLRKZFphRlmQF9SE3eNty0hCcU0tLahsXXZn5vt/8Judc0wrd78z5+yZ+byYB7Vbe86eee/Mb+Y3Z44lIiDqKbvUT4DKGwMiFQZEKgyIVBgQqTAgUmFApMKASIUBkQoDIhUGRCoMiFQYEKkwIFJhQKTCgEiFAZEKAyIVBkQqDIhUGBCpMCBSYUCkwoBIhQGRCgMiFQZEKgyIVBgQqTAgUmFApMKASIUBkQoDIhUGRCoMiFQYEKkwIFJhQKTCgEjFLfYDiuQXipFl5ZciKlZAIggCiMB1i/wbZo7vQwSOU5zX2Ur8ow5E4Ptwu0oNAhw9iu+/x88/48iR8D+gHjOVDB2K6mrU1qKmBn36hN/yPNg27GRHKQkH5PtwHADo6MAXX2DTJmzdiiNH0N6e4INmluPg6qtRV4dJkzB5Mi6/HAB8H7ad3NYosYDMj7UsnD6Nt9/GmjU4eDD/3eT/MjLHbOkj1dWYMgUzZmDkSAAIgqRecEmC54X/sGqVjBghgABi2+K6YttiWeFXuMS7WFb4IjtO+JWBA+XFF+Xs2XNWSqwSCKizU0SktVXuvTf8NUw3JX99M7VYlrhu+M833ijNzflVE6u4AzJPcft2qaoK0+H2poRLlFH//rJ6tUj826FYAzL1rF4tffuG9ZT8FeQC5Pdozz+fX00xiS8g87Q2bhR07YxL/sJxiRbLCjNqaMivrDjEFJDZMB44IIMGiW2znt64RLuz9evzq0wtjsN4My/R3o7x49HSAsc553iSeg/bhggGDUIuh5oaiOiP7eM4N2BOVdXXo6UFFRWsp/cKAjgOfv8d06fDsuKZA9BuwsyWMJcTxxHH4TFXGSxmR9bYmF99pdyFBQEsCxMnYssW7rzKg9mRVVXh4EEMGABAM9Gh24WZnVcuhy1bYNuspzyYaY2ffsKGDbAs5VqLYwy0ciUsi3NbZcaysGKFfhyt2IWJwLLQ1oaaGvzyC2wbQaB5KlRU5tKzAwcwapRmqlVRn8ll927WU5YcB0GAr74CoFl3ioDMpmvnTgDcf5Wr7duBUg2izaM2N/f8J1AJma1OSws6OjR//4qAzKMePQqAl6WWH7PKTp7EX39pTir2NCAzgv7jDxw/Dqh2olQaZg2eOYNjx4Cer0Hd2MXz0Nam+glUWp6Hs2c1P0AXEE//pIBuDXL1k0qWAuIbGhOQpYCK+H7N7MhMQI6Dq64K3/brFv2OAOmVjYDMeY6PP8bixRgyBJ4HIHzLLOlkIyAAQYC+ffHcc2hqwowZcN3wWhQeRepk6eXzffg+amrwxhvYuRMPPIAgCK/y5MCop7IUkGXBcdDZCc/DrbdiwwZ8+inGjSvy/VBSJksBGbYN1w23Pf/7H3bvxooVGD48nxF1R/YCMszox/dRUYEnn8T+/Zg7FwMHhtd3MqOLltWADMcJ74oyeDAWLEAuh2nTwrA4vr44mX+NzMDIZHTttWhsxLZtmDQp3Mfxhnz/JfMBGSajIIDvo64Omzfjgw8wZgw8j/d1/HcMqIBthxkFAaZMwe7dWLoUlZVhRhwYXQgDOk80vu7fHzNnIpfD7Nno0we+z8tXzseX4x+YgZHnYdgwNDSguRkPPRTerNhxmFGEL8Q/syy4bpjR6NH48EN8/TUmTIDvc3wdYUD/xWRkBkZ33oldu7BmDWprOb42GNDFiQZGIpg6Fbkc5s/HlVdyfM2AusPMl/k+Lr0U8+Yhl8Mzz4S3RMrqiccs/s5a0fh6xAi8+SZ27sTkyZmd2GdAPVI4vr7lFnzyCTZuxM035694zExGDEihcHx9//3YtQurVmHEiEwNjBiQWuHE/hNPYO9ezJ6dnYl9BhSTaGA0ZAgaGrBvX35iP9UnHlP7i5VANDAyF842NmLHDkyalO4TjwwoboUT+xMmYPNmrF2LG25I64lHBpSMwon9Rx4JJ/arqtI3vmZASYrG1/36YeZMNDfj2WdTdi92BpS8aHxdWYklS7BvH6ZPR9++6RhZp+F3KAPmlqjmJk4jR6K2Nh31oASfG59BphszJHrnHcyfH94XMBUYUJIKP/L8yy+xYAF27ACQps+EYEDJiNJxXezZg4ULsW4dUPBGorRgQAkwZ59dFydPYtEivP46PC8c9KQoHYMBxcp8dpHjoKMDS5di2TKcOAGkap/1NwwoJkGQP0PY2IhFi9DSAgCuC89Laz1gQDGI3qoB4JtvUF+PLVsAhLcgMjezSq+UnI0oDXN60OyzfvgB06bhttvCD96z7XDWIu24BeqpaKR8+jReeQXLlqGtLXznYXp3WOdjQN0XnRjs7MTKlVi4EK2t4VfMTdCyhAF1R+FwZ/16NDSgqQnoGu5kLB2DAV2c6MSg46C5GfPmYdMmoGuCIu0j5X/BgC5CNNxpbcX8+XjvPXR2pu+ccs8woH9l0nEc/PknlizB8uX47TcgzScGu4sB/YPCKfS1azF3Lg4fBjI93LkgBnSev02hz5uHXbsADncujAEVKJxC378fL7yA9euBFE6hx4gBdYlGysePY/FivPUW2tvTOoUeIwZUMNw5exavvYZXX8XJk+FXmM5/yXZAhVPo69ZhwQJ8+y3AkXI3ZDWgwpHyjh2YMwdbtwJZmUKPUfZm46MpdNfFoUOYOhW3346tW8P3cGVjCj1GGdsCRbcSO3UKy5djyZJsTqHHKEsBmXnQ9na8+y5eegnHjgEZnUKPUWYCsiwMGIDPP0d9PfbuBThSjkc2AjKHWo89ds7VFxwpxyEbAQHwfTQ1hW8xZjrxydJRmG2HV4RRfLIUENNJQJYCogSoA+Jpt3KnW4O6gMz5XCpf5jOsNT+gh/+fZUEEl12G6urweVB5MWtwwAAMHw70fA0qVrwILAvDhvX8J1AJmZvFXnEFBg7M/2v3KQIyBzU33aR5eCoZs8kZNQr9+mlOxysCMtGMHw9wKF22JkwAVKtPEZBJ+I47ws+F4EaovJitzt13A6odiG4L5PsYPBj33BPeoYLKhVlZ11+PceOUNz6P4+jp6ac5RVBmzCHY44/r73puiXL4Yi7wGzsW333Hq9DLg5lRvuQSHDqEoUMhojkLo94CBQEqKrB4sfbnUNGYd0jOmYPKSgSB8hyeeguErndUPfggPvoovCUg9VpmL3Hdddi7FxUV4dZIIY6AzK1JT5zAuHE4dSp/T3/qbczV3yLYtg11deFfvk4cg2jbRhCgqgqrV4c7VB7S907mUsxFi1BXB8+L58BZ4tLZKSKybJkA4rpiWQJw6UVLRYUA8tRT+ZUVh/gCkq6nVV8vgFiW2HbpXzUugFiWuK4AMmWKdHSI50kQxLXOYw1IRDxPRGTVKnEcAcLnzaWES7QK6utFRIIgxnok/oCkq6Ht26W2NnzqjsM9WgkWxwl3AoMHy9q1IiK+H289kkhA0rUv+/VXmTUr3PUC4rosKfHFjBwKN/wPPyw//ijS9YcdtzgO4y8oOkRsasLLL+Ozz3DmTPgt8+Ziil3hXbBsGxMnYtYs3HcfgFiO2C8osYCAc+6qfPgw3n8fmzZhzx60tSX1iFRRgTFjcNddePRRjB0LdF22ldhfbJIBGYX34AHQ2oqDB7FvH06cwJEjAHgtkYqZFq2sRHU1Ro/GmDG45prwW3975RN6/MQDMswnqDsOzzEWg/l8u6KME4oVUMT8WZgHZUxxiV5PM1lRREUPiNKFR0OkwoBIhQGRCgMiFQZEKgyIVBgQqTAgUmFApMKASIUBkQoDIhUGRCoMiFQYEKkwIFJhQKTCgEiFAZEKAyIVBkQqDIhUGBCpMCBSYUCkwoBIhQGRCgMiFQZEKgyIVBgQqTAgUmFApMKASIUBkQoDIhUGRCoMiFQYEKkwIFL5P8ltDpnXBUmhAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="512x512" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+
+<title>YouTube</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3ff;--bg2:#dce9ff;--card:#ffffff;--ink:#17203d;--muted:#5a6790;
+  --line:#c9d6f5;--accent:#5b4bdb;--accent2:#ff8a3d;--good:#0d9b6c;--bad:#d6455b;
+  --chip:#ffffff;--shadow:0 10px 28px rgba(35,50,120,.16);--star:rgba(91,75,219,.25);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1026;--bg2:#141b3d;--card:#1a2247;--ink:#f2f5ff;--muted:#aab6dd;--line:#2c3768;
+  --accent:#8f7fff;--accent2:#ffb03d;--chip:#1a2247;--shadow:0 12px 30px rgba(0,0,0,.45);--star:rgba(255,255,255,.55)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+  background:
+    radial-gradient(2px 2px at 12% 18%,var(--star) 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 82% 12%,var(--star) 50%,transparent 51%),
+    radial-gradient(2.4px 2.4px at 64% 34%,var(--star) 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 28% 62%,var(--star) 50%,transparent 51%),
+    radial-gradient(2px 2px at 92% 58%,var(--star) 50%,transparent 51%),
+    radial-gradient(1.4px 1.4px at 44% 86%,var(--star) 50%,transparent 51%),
+    linear-gradient(160deg,var(--bg),var(--bg2));
+  min-height:100dvh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:4px solid var(--accent2);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:18px clamp(14px,3vw,34px) 40px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.logo{display:flex;align-items:center;gap:12px;min-width:0}
+.logo img{width:54px;height:54px;border-radius:16px;box-shadow:var(--shadow)}
+h1{font-family:"Baloo 2",cursive;font-size:clamp(28px,4.5vw,42px);line-height:1;margin:0}
+.sub{color:var(--muted);font-weight:800;margin:2px 0 0;font-size:15px}
+.spacer{flex:1}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
+.chip{display:flex;align-items:center;gap:9px;background:var(--chip);border:3px solid var(--line);
+  border-radius:999px;padding:11px 20px;font-weight:900;font-size:18px;min-height:56px;color:var(--ink)}
+.chip svg{width:25px;height:25px;flex:none}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip[aria-pressed="true"] .chipName{color:#fff!important}
+.chip .count{font-size:13px;background:rgba(127,140,200,.25);border-radius:999px;padding:2px 9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  text-align:left;padding:0;display:flex;flex-direction:column;width:100%}
+.card:active{transform:scale(.985)}
+.thumb{position:relative;aspect-ratio:16/8.2;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb .orbit{position:absolute;border:3px solid rgba(255,255,255,.35);border-radius:50%;transform:rotate(-18deg)}
+.thumb .o1{width:340px;height:120px}.thumb .o2{width:230px;height:82px;border-color:rgba(255,255,255,.22)}
+.thumb .planet{width:92px;height:92px;border-radius:50%;position:relative;z-index:1;
+  box-shadow:inset -18px -14px 0 rgba(0,0,0,.22),0 10px 24px rgba(0,0,0,.25)}
+.thumb .play{position:absolute;z-index:2;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.95);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.thumb .play svg{width:34px;height:34px;margin-left:5px}
+.thumb .catTag{position:absolute;top:12px;left:12px;z-index:2;background:rgba(10,14,38,.72);color:#fff;
+  font-weight:900;font-size:13px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
+.cardBody{padding:16px 18px 19px;display:block}
+.cardTitle{font-family:"Baloo 2",cursive;font-size:22px;line-height:1.18;display:block}
+.cardMeta{color:var(--muted);font-weight:800;margin-top:7px;font-size:15px;display:block}
+.empty{background:var(--card);border:3px dashed var(--line);border-radius:24px;padding:38px 24px;text-align:center}
+.empty h2{font-family:"Baloo 2",cursive;font-size:28px;margin:0 0 8px}
+.empty p{color:var(--muted);font-weight:800;margin:0;font-size:17px}
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(7,10,28,.82);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+  padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.overlay[hidden]{display:none}
+.sheet{background:var(--card);color:var(--ink);border-radius:28px;box-shadow:var(--shadow);
+  width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:28px clamp(20px,4vw,36px);scroll-behavior:smooth}
+.sheet h2{font-family:"Baloo 2",cursive;font-size:32px;margin:0 0 6px;line-height:1.1}
+.sheet p{color:var(--muted);font-weight:800;line-height:1.45}
+#playerOverlay{padding:0;background:#05070f;align-items:stretch;justify-content:stretch}
+.playerBox{display:flex;flex-direction:column;width:100%;height:100dvh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.playerBar{display:flex;align-items:center;gap:12px;padding:12px 16px;color:#fff;flex-wrap:wrap}
+.backBtn{display:flex;align-items:center;gap:9px;background:#fff;color:#141b3d;border-radius:999px;
+  padding:13px 24px;font-weight:900;font-size:19px;min-height:58px}
+.backBtn svg{width:24px;height:24px}
+.playerTitle{font-family:"Baloo 2",cursive;font-size:clamp(19px,3vw,27px);margin:0;flex:1;min-width:180px;line-height:1.15;color:#fff}
+.fsBtn{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:12px 19px;font-weight:900;font-size:16px;min-height:52px}
+.frameWrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#000}
+.frameWrap iframe{width:100%;height:100%;border:0;aspect-ratio:16/9;max-height:100%}
+@media(min-aspect-ratio:16/9){.frameWrap iframe{width:auto;height:100%}}
+.breakArt{font-size:74px;text-align:center;line-height:1.1;margin:4px 0 2px}
+.countBig{font-family:"Baloo 2",cursive;font-size:76px;text-align:center;line-height:1;margin:10px 0;color:var(--accent)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sheet{scroll-behavior:auto}}
+
+/* ===== UrbarTube (YouTube-style) child view ===== */
+body{--bg:#ffffff;--bg2:#ffffff;--card:#ffffff;--ink:#0f0f0f;--muted:#606060;--line:#e5e5e5;
+  --accent:#ff0000;--accent2:#065fd4;--chip:#f2f2f2;--shadow:0 4px 24px rgba(0,0,0,.18);
+  font-family:"Roboto",Arial,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+body.dark{--bg:#0f0f0f;--bg2:#0f0f0f;--card:#212121;--ink:#f1f1f1;--muted:#aaaaaa;--line:#303030;
+  --chip:#272727;--shadow:0 4px 24px rgba(0,0,0,.6)}
+.wrap{max-width:none;margin:0 0 0 76px;padding:0 clamp(14px,2.5vw,36px) 56px}
+body.noSidebar .wrap{margin-left:0}
+.ytHeader{position:sticky;top:0;z-index:40;background:var(--bg);display:flex;align-items:center;gap:14px;
+  padding:10px 0;flex-wrap:nowrap}
+.iconBtn{width:44px;height:44px;border-radius:50%;background:transparent;color:var(--ink);flex:none;
+  display:flex;align-items:center;justify-content:center}
+.iconBtn:hover{background:var(--chip)}
+.iconBtn svg{width:24px;height:24px}
+.logo{display:flex;align-items:center;gap:7px;flex:none}
+.playBadge{width:34px;height:24px;background:#ff0000;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.playBadge svg{width:13px;height:13px}
+h1{font-family:"Roboto",Arial,sans-serif;font-size:21px;font-weight:700;letter-spacing:-1.2px;color:var(--ink)}
+.searchBox{flex:1;max-width:640px;margin:0 auto;display:flex;align-items:center;min-width:0}
+.searchBox input{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-right:0;background:var(--bg);
+  color:var(--ink);border-radius:22px 0 0 22px;padding:0 18px;font-size:16px;outline:none}
+.searchBox input:focus{border-color:#1c62b9}
+.searchGo{width:64px;height:44px;flex:none;background:var(--chip);border:1px solid var(--line);
+  border-radius:0 22px 22px 0;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.searchGo svg{width:22px;height:22px}
+.avatarWrap{position:relative;flex:none}
+.avatarBtn{width:40px;height:40px;border-radius:50%;background:#7b1fa2;color:#fff;font-size:18px;font-weight:500}
+.avatarMenu{position:absolute;right:0;top:50px;background:var(--card);color:var(--ink);border:1px solid var(--line);
+  border-radius:14px;box-shadow:var(--shadow);padding:8px;min-width:230px;z-index:50}
+.avatarMenu button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);
+  padding:12px 14px;border-radius:9px;font-size:15px;min-height:48px}
+.avatarMenu button:hover{background:var(--chip)}
+.avatarMenu .who{padding:10px 14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.avatarMenu .who b{display:block;font-size:16px}.avatarMenu .who span{color:var(--muted);font-size:13px}
+#sidebar{position:fixed;left:0;top:64px;bottom:0;width:76px;z-index:39;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px}
+body.noSidebar #sidebar{display:none}
+.sideBtn{width:64px;padding:14px 2px 12px;border-radius:12px;background:transparent;color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px}
+.sideBtn svg{width:24px;height:24px}
+.sideBtn:hover{background:var(--chip)}
+.sideBtn[aria-pressed="true"]{font-weight:700}
+.chips{display:flex;gap:12px;flex-wrap:nowrap;overflow-x:auto;margin:8px 0 22px;padding:4px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--chip);border:0;border-radius:9px;padding:8px 14px;font-weight:500;
+  font-size:14.5px;min-height:36px;color:var(--ink)}
+.chip:hover{background:var(--line)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chip[aria-pressed="true"] .chipName{color:var(--bg)!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:36px 18px}
+.card{background:transparent;border-radius:0;box-shadow:none;overflow:visible;text-align:left;padding:0;
+  display:flex;flex-direction:column;width:100%;color:var(--ink)}
+.card:active{transform:none}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:13px;overflow:hidden;background:#000;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.card:hover .thumb img{transform:scale(1.035)}
+.durBadge{position:absolute;right:7px;bottom:7px;background:rgba(0,0,0,.82);color:#fff;font-size:12.5px;
+  font-weight:500;border-radius:5px;padding:2px 6px;z-index:2}
+.cardBody{display:flex;gap:12px;padding:13px 2px 0}
+.chanAvatar{width:38px;height:38px;border-radius:50%;flex:none;color:#fff;font-weight:500;font-size:17px;
+  display:flex;align-items:center;justify-content:center}
+.cardText{min-width:0}
+.cardTitle{font-family:"Roboto",Arial,sans-serif;font-size:16.5px;font-weight:500;line-height:1.32;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cardMeta{color:var(--muted);font-weight:400;margin-top:5px;font-size:14px;display:block}
+.cardMeta:hover{color:var(--ink)}
+#viewHeading{font-size:24px;font-weight:700;margin:14px 0 20px}
+.empty{background:transparent;border:0;border-radius:0;padding:56px 20px}
+.empty h2{font-family:"Roboto",Arial,sans-serif;font-size:22px;font-weight:500}
+.empty p{font-weight:400}
+.shortsGrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:28px 14px}
+.shortsGrid .thumb{aspect-ratio:9/15}
+.chanGrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.chanCard{background:var(--chip);border-radius:16px;padding:26px 16px;text-align:center;color:var(--ink)}
+.chanCard .chanAvatar{width:88px;height:88px;font-size:38px;margin:0 auto 14px}
+.chanCard h3{margin:0 0 5px;font-size:17px;font-weight:500}
+.chanCard p{margin:0 0 16px;color:var(--muted);font-size:13.5px;line-height:1.4}
+.subBtn{background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 18px;font-weight:500;font-size:14.5px;min-height:42px}
+.subBtn.on{background:var(--line);color:var(--ink)}
+.libHead{grid-column:1/-1;font-size:20px;font-weight:700;margin:10px 0 -12px}
+/* watch page */
+#playerOverlay{padding:0;background:var(--bg);align-items:stretch;justify-content:stretch;backdrop-filter:none;z-index:55}
+.playerBox{display:block;width:100%;height:100dvh;overflow-y:auto;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.playerBar{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--ink);display:flex;align-items:center;
+  gap:10px;padding:9px clamp(12px,2.5vw,32px);flex-wrap:nowrap}
+.backBtn{background:transparent;color:var(--ink);border-radius:50%;width:44px;height:44px;min-height:44px;
+  padding:0;display:flex;align-items:center;justify-content:center;flex:none}
+.backBtn:hover{background:var(--chip)}
+.fsBtn{background:var(--chip);color:var(--ink);font-size:14px;font-weight:500;padding:9px 16px;min-height:40px}
+.frameWrap{display:block;background:#000;aspect-ratio:16/9;max-height:calc(100dvh - 190px);width:100%}
+.frameWrap iframe{width:100%;height:100%;border:0;display:block}
+.watchInner{max-width:1180px;margin:0 auto;padding:16px clamp(14px,2.5vw,32px) 60px}
+.playerTitle{font-family:"Roboto",Arial,sans-serif;font-size:clamp(19px,2.6vw,24px);font-weight:700;
+  line-height:1.3;margin:0 0 14px;color:var(--ink)}
+.channelRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.channelRow .chanAvatar{width:42px;height:42px;font-size:19px}
+.channelRow .cName{font-weight:500;font-size:16.5px}
+.channelRow .cSub{color:var(--muted);font-size:13px}
+.actionsRow{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.actBtn{display:flex;align-items:center;gap:8px;background:var(--chip);color:var(--ink);border-radius:999px;
+  padding:10px 17px;font-weight:500;font-size:14.5px;min-height:42px}
+.actBtn:hover{background:var(--line)}
+.actBtn svg{width:20px;height:20px}
+.actBtn.on{background:var(--ink);color:var(--bg)}
+.descBox{background:var(--chip);border-radius:13px;padding:14px 16px;font-size:14.5px;line-height:1.55;white-space:pre-line}
+.comments{margin-top:26px}
+.comments h3,.upNextHead{font-size:17px;font-weight:700;margin:0 0 16px}
+.comment{display:flex;gap:13px;margin-bottom:18px}
+.comment .chanAvatar{width:38px;height:38px}
+.comment b{font-size:13.5px}.comment p{margin:3px 0 0;font-size:14.5px;line-height:1.45}
+.comment .pin{color:var(--muted);font-size:12.5px}
+.upNext{margin-top:30px}
+.upNext .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+/* mini player */
+#playerOverlay.mini{inset:auto;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  width:min(360px,calc(100vw - 32px));height:auto;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line)}
+#playerOverlay.mini .playerBox{height:auto;overflow:hidden}
+#playerOverlay.mini .playerBar,#playerOverlay.mini .watchInner{display:none}
+#playerOverlay.mini .frameWrap{max-height:none}
+.miniBar{display:none}
+#playerOverlay.mini .miniBar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--card)}
+.miniBar .miniTitle{flex:1;font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.miniBar button{background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:600;font-size:13px;min-height:38px}
+#toast{position:fixed;left:50%;bottom:max(84px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:11px;font-size:15px;font-weight:500;
+  z-index:90;box-shadow:var(--shadow);max-width:calc(100vw - 40px);text-align:center}
+.sheet{background:var(--card);color:var(--ink);border-radius:20px}
+@media(max-width:760px){
+  .wrap{margin-left:0;padding-bottom:96px}
+  #sidebar{top:auto;bottom:0;left:0;right:0;width:auto;flex-direction:row;justify-content:space-around;
+    border-top:1px solid var(--line);padding:4px 4px max(4px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));z-index:45}
+  .sideBtn{flex:1;min-width:0;width:auto;padding:8px 1px 6px;font-size:9.5px;overflow:hidden}
+  .searchBox{display:none}
+  .searchBox.open{display:flex;position:absolute;left:10px;right:10px;top:9px;z-index:6;background:var(--bg)}
+  .grid{grid-template-columns:1fr;gap:30px}
+  .shortsGrid{grid-template-columns:repeat(2,1fr)}
+  .frameWrap{max-height:none}
+  #playerOverlay.mini{bottom:max(84px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+}
+
+
+html,body{overflow-x:hidden}
+@media(max-width:760px){
+  #sidebar{width:100%;max-width:100vw}
+  #menuBtn{display:none}
+  .ytHeader{gap:8px}
+  .searchBox{display:flex;flex:none;margin-left:auto}
+  .searchBox input{display:none}
+  .searchGo{width:44px;border:0;background:transparent;border-radius:50%}
+  .searchBox.open{display:flex;position:absolute;left:10px;right:10px;top:9px;z-index:6;background:var(--bg);margin:0}
+  .searchBox.open input{display:block}
+  .searchBox.open .searchGo{width:64px;background:var(--chip);border:1px solid var(--line);border-radius:0 22px 22px 0}
+}
+@media(orientation:landscape) and (max-height:560px){
+  .frameWrap{aspect-ratio:auto;height:calc(100dvh - 63px);max-height:none}
+  .playerBar{padding-top:5px;padding-bottom:5px}
+}
+
+@media(max-width:760px){
+  .playerBar{gap:7px}
+  .playerBar .logo h1{display:none}
+  .fsBtn{white-space:nowrap;padding:9px 12px}
+}
+
+/* pixel polish */
+.ytHeader{height:56px;padding:0 4px;gap:10px}
+h1{font-size:19px;letter-spacing:-1.6px;font-weight:700}
+.playBadge{width:30px;height:21px;border-radius:5px}
+.searchBox input{height:40px;border-radius:20px 0 0 20px;font-size:15.5px;padding:0 16px}
+.searchGo{width:64px;height:40px;border-radius:0 20px 20px 0}
+.micBtn{background:var(--chip);width:40px;height:40px;margin-left:-2px}
+.createBtn{display:flex;align-items:center;gap:5px;background:var(--chip);color:var(--ink);
+  border-radius:999px;padding:9px 15px 9px 12px;font-size:14.5px;font-weight:500;min-height:40px}
+.createBtn .plus{font-size:21px;line-height:1;font-weight:400}
+.createBtn:hover,.micBtn:hover{background:var(--line)}
+.bellBtn{position:relative}
+.bellDot{position:absolute;top:3px;right:1px;background:#c00;color:#fff;font-size:11px;font-weight:500;
+  border-radius:999px;padding:1px 5px;border:2px solid var(--bg)}
+.chips{gap:12px;margin:12px 0 24px}
+.chip{height:32px;min-height:32px;padding:0 12px;font-size:14px;border-radius:8px}
+.grid{gap:40px 16px}
+.thumb{border-radius:12px}
+.cardTitle{font-size:16px;line-height:1.35}
+.cardMeta{font-size:14px;line-height:1.45}
+.watchLayout{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:24px;max-width:1760px;
+  margin:0 auto;padding:24px clamp(14px,2vw,28px) 60px;align-items:start}
+.watchMain{min-width:0}
+.frameWrap{border-radius:12px;overflow:hidden;max-height:none}
+.watchInner{padding:16px 0 0;max-width:none;margin:0}
+.upNext{margin-top:0;min-width:0}
+.upChips{display:flex;gap:12px;margin-bottom:18px;overflow-x:auto;scrollbar-width:none}
+.upChips::-webkit-scrollbar{display:none}
+.upChip{flex:none;background:var(--chip);border-radius:8px;padding:7px 12px;font-size:14px;font-weight:500}
+.upChip.on{background:var(--ink);color:var(--bg)}
+.upNext .grid{grid-template-columns:1fr;gap:12px}
+.upNext .card{flex-direction:row;gap:10px}
+.upNext .thumb{width:168px;flex:none;aspect-ratio:16/9;border-radius:9px}
+.upNext .cardBody{padding:1px 0 0;gap:0}
+.upNext .chanAvatar{display:none}
+.upNext .cardTitle{font-size:14.5px;line-height:1.35}
+.upNext .cardMeta{font-size:12.5px;margin-top:4px}
+.upNext .durBadge{font-size:11.5px}
+#playerOverlay.mini .watchLayout{display:block;padding:0}
+#playerOverlay.mini .upNext{display:none}
+#playerOverlay.mini .frameWrap{border-radius:0}
+@media(max-width:1023px){
+  .watchLayout{grid-template-columns:minmax(0,1fr);padding-top:0}
+  .frameWrap{border-radius:0;margin:0 calc(-1*clamp(14px,2vw,28px))}
+  .upNext .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px 16px}
+  .upNext .card{flex-direction:column}
+  .upNext .thumb{width:100%}
+  .upNext .chanAvatar{display:flex}
+  .upNext .cardBody{gap:12px;padding-top:12px}
+  .upNext .cardTitle{font-size:16px}
+  .upNext .cardMeta{font-size:14px}
+}
+@media(max-width:760px){
+  .createBtn,.micBtn{display:none}
+  .searchBox{margin-left:auto}
+  .watchLayout{padding-left:14px;padding-right:14px}
+  .frameWrap{margin:0 -14px}
+}
+/* 20-20 eye-rest lock */
+#eyeOverlay{z-index:70}
+#toast{z-index:95}
+body.eyeLocked{overflow:hidden}
+.eyeSheet{text-align:center}
+.eyeSheet:focus{outline:none}
+.eyeMeta{font-weight:700;color:var(--muted);font-size:15px;margin-top:6px}
+.eyeProgress{height:12px;background:var(--chip);border-radius:999px;overflow:hidden;margin:18px auto 10px;max-width:420px}
+#eyeProgressBar{height:100%;width:100%;background:#0d9b6c;border-radius:999px;transition:width .25s linear}
+#eyeStatus{font-size:17px;margin:0}
+#resumeBtn{position:fixed;left:50%;transform:translateX(-50%);
+  top:max(76px,calc(env(safe-area-inset-top,0px) + 64px));z-index:65;
+  background:#0f0f0f;color:#fff;border:2px solid rgba(255,255,255,.9);border-radius:999px;
+  padding:15px 28px;font-size:18px;font-weight:700;box-shadow:var(--shadow);min-height:58px;white-space:nowrap}
+body.dark #resumeBtn{background:#f1f1f1;color:#0f0f0f;border-color:#0f0f0f}
+/* app fullscreen: covers the share wrapper + browser bars */
+html:fullscreen{background:var(--bg)}
+#appFsBtn .fsCompress{display:none}
+body.appFs #appFsBtn .fsExpand{display:none}
+body.appFs #appFsBtn .fsCompress{display:block}
+body.appFs .ytHeader,body.appFs #sidebar,body.appFs .playerBar{transition:opacity .35s}
+body.appFs.fsIdle,body.appFs.fsIdle *{cursor:none!important}
+body.appFs.fsIdle .ytHeader,body.appFs.fsIdle #sidebar,body.appFs.fsIdle .playerBar{
+  opacity:0;pointer-events:none}
+/* logo = Home button, like real YouTube */
+.logoBtn{background:transparent;color:var(--ink);padding:8px 6px;margin:-8px -6px;
+  min-height:44px;border-radius:10px;cursor:pointer;text-align:left}
+.logoBtn:active{background:var(--chip)}
+.ytWordmark{font-family:"Roboto",Arial,sans-serif;font-size:19px;font-weight:700;
+  letter-spacing:-1.6px;color:var(--ink);line-height:1}
+@media(max-width:760px){.playerBar .logo .ytWordmark{display:none}}
+/* channel pages + clickable channel names/avatars */
+.card{cursor:pointer}
+.thumbBtn{display:block;width:100%;padding:0;background:transparent;text-align:left;color:inherit}
+.cardTitleBtn{display:block;width:100%;background:transparent;padding:0;color:inherit;text-align:left}
+.chanAvatarBtn{background:transparent;padding:0;border-radius:50%;flex:none;line-height:0;align-self:flex-start}
+.chanAvatarBtn:hover .chanAvatar{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--muted)}
+.chanNameBtn{display:block;background:transparent;padding:0;color:var(--muted);font-size:14px;
+  line-height:1.45;text-align:left;max-width:100%}
+.chanNameBtn:hover{color:var(--ink)}
+.upNext .thumbBtn{width:168px;flex:none}
+.upNext .chanAvatarBtn{display:none}
+@media(max-width:1023px){
+  .upNext .thumbBtn{width:100%}
+  .upNext .chanAvatarBtn{display:block}
+}
+.chanCard{cursor:pointer}
+.chanCard:hover{background:var(--line)}
+.chanOpen{display:block;width:100%;background:transparent;color:inherit;padding:0;text-align:center}
+.chanCardName{display:block;margin:0 0 5px;font-size:17px;font-weight:500}
+.chanCardMeta{display:block;margin:0 0 16px;color:var(--muted);font-size:13.5px;line-height:1.4}
+.chanCard .subBtn{position:relative;z-index:1}
+#channelPage{margin:4px 0 26px}
+.chanBackBtn{display:inline-flex;align-items:center;gap:7px;background:transparent;color:var(--ink);
+  border-radius:999px;padding:10px 16px 10px 10px;font-size:15px;font-weight:500;min-height:44px;margin-bottom:10px}
+.chanBackBtn:hover{background:var(--chip)}
+.chanBackBtn svg{width:22px;height:22px}
+.chanBanner{height:clamp(110px,20vw,190px);border-radius:16px;overflow:hidden;position:relative;background:var(--chip)}
+.chanBanner img{width:100%;height:100%;object-fit:cover;display:block}
+.chanBanner .chanBannerLetter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.9);font-size:clamp(56px,10vw,96px);font-weight:700}
+.chanHead{display:flex;align-items:center;gap:22px;padding:22px 4px 0;flex-wrap:wrap}
+.chanHead .chanAvatar{width:128px;height:128px;font-size:56px;flex:none}
+.chanHeadText{min-width:220px;flex:1}
+.chanHeadText h2{font-size:clamp(26px,4vw,36px);font-weight:700;margin:0 0 6px;line-height:1.15}
+.chanHeadText h2:focus{outline:none}
+.chanHeadMeta{color:var(--muted);font-size:14.5px;line-height:1.55}
+.chanHeadMeta b{color:var(--ink);font-weight:500}
+.chanTabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-top:22px;padding:0 4px}
+.chanTab{font-size:15.5px;font-weight:500;padding:12px 2px;border-bottom:3px solid var(--ink)}
+.chanEmptyArt{font-size:56px;line-height:1.2;margin-bottom:8px}
+.watchChanBtn{background:transparent;padding:0;color:inherit;text-align:left;border-radius:50%}
+.watchChanNameBtn{background:transparent;padding:0;color:inherit;text-align:left}
+.watchChanNameBtn:hover .cName{text-decoration:underline}
+@media(max-width:560px){
+  .chanHead{gap:16px}
+  .chanHead .chanAvatar{width:88px;height:88px;font-size:40px}
+  .chanHeadText{min-width:0}
+}
+</style>
+<link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<nav id="sidebar" aria-label="Main">
+  <button type="button" class="sideBtn" data-view="home" aria-pressed="true">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3l9-8Z"/></svg>Home</button>
+  <button type="button" class="sideBtn" data-view="shorts" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3.2a3 3 0 0 0-4.2 0L6 10.8a3 3 0 0 0 0 4.2l2.1 2.1-1.9 1.9a3 3 0 0 0 4.2 4.2l7.6-7.6a3 3 0 0 0 0-4.2l-2.1-2.1 1.9-1.9a3 3 0 0 0 0-4.2ZM10 15.5l5-5 1.5 1.5-5 5L10 15.5Z"/></svg>Shorts</button>
+  <button type="button" class="sideBtn" data-view="subs" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Zm-10 8.5v-5l4.5 2.5L10 15.5ZM18 5H6V3h12v2Z"/></svg>Subscriptions</button>
+  <button type="button" class="sideBtn" data-view="library" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5Zm6 11.5 5-4.5-5-4.5v9Z"/></svg>Library</button>
+</nav>
+<div class="wrap" id="homeView">
+  <header class="ytHeader">
+    <button class="iconBtn" id="menuBtn" type="button" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+    </button>
+    <button type="button" class="logo logoBtn" id="homeLogoBtn" aria-label="YouTube Home" title="YouTube Home">
+      <span class="playBadge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5Z" fill="#fff"/></svg></span>
+      <span class="ytWordmark" id="appTitle">YouTube</span>
+    </button>
+    <div class="searchBox" id="searchBox">
+      <input id="searchInput" type="search" placeholder="Search" aria-label="Search" autocomplete="off">
+      <button class="searchGo" id="searchGo" type="button" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z"/></svg>
+      </button>
+    </div>
+    <button class="iconBtn" id="appFsBtn" type="button" aria-label="Full screen" title="Full screen">
+      <svg class="fsExpand" viewBox="0 0 24 24" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3Zm-2-4h2V7h3V5H5v5Zm12 7h-3v2h5v-5h-2v3ZM14 5v2h3v3h2V5h-5Z"/></svg>
+      <svg class="fsCompress" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16h3v3h2v-5H5v2Zm3-8H5v2h5V5H8v3Zm6 11h2v-3h3v-2h-5v5Zm2-11V5h-2v5h5V8h-3Z"/></svg>
+    </button>
+    <div class="avatarWrap">
+      <button class="avatarBtn" id="avatarBtn" type="button" aria-label="Account">U</button>
+      <div class="avatarMenu" id="avatarMenu" hidden>
+        <div class="who"><b>Urbar</b><span>@urbar</span></div>
+        <button type="button" id="themeToggle">Appearance: Light</button>
+        <button type="button" id="menuLibraryBtn">Your videos</button>
+      </div>
+    </div>
+  </header>
+  <p class="sub" id="appSubtitle" hidden></p>
+  <h2 id="viewHeading" hidden></h2>
+  <section id="channelPage" hidden aria-label="Channel"></section>
+  <nav class="chips" id="chips" aria-label="Video categories"></nav>
+  <main class="grid" id="grid"></main>
+</div>
+
+<div class="overlay" id="playerOverlay" hidden>
+  <div class="playerBox" id="playerBox">
+    <div class="playerBar">
+      <button class="backBtn" id="backBtn" type="button" aria-label="Back">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z"/></svg>
+      </button>
+      <button type="button" class="logo logoBtn" id="watchLogoBtn" aria-label="YouTube Home" title="YouTube Home">
+        <span class="playBadge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5Z" fill="#fff"/></svg></span>
+        <span class="ytWordmark">YouTube</span>
+      </button>
+      <div class="spacer"></div>
+      <button class="fsBtn" id="fsBtn" type="button">Full screen</button>
+      <button class="iconBtn" id="closePlayerBtn" type="button" aria-label="Close video">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 5.7 18.3 4.3 16.9 9.2 12 4.3 7.1 5.7 5.7l4.9 4.9 6.3-6.3 1.4 1.4Z" transform="translate(1.4 0)"/></svg>
+      </button>
+    </div>
+    <div class="watchLayout"><div class="watchMain">
+    <div class="frameWrap" id="frameWrap"></div>
+    <div class="miniBar">
+      <span class="miniTitle" id="miniTitle"></span>
+      <button type="button" id="miniExpandBtn">Open</button>
+      <button type="button" id="miniCloseBtn">Close</button>
+    </div>
+    <div class="watchInner">
+      <h2 class="playerTitle" id="playerTitle"></h2>
+      <div class="channelRow">
+        <button type="button" class="watchChanBtn" id="watchAvatarBtn" aria-label="Open channel">
+          <span class="chanAvatar" id="watchAvatar">?</span></button>
+        <button type="button" class="watchChanNameBtn" id="watchChannelBtn" aria-label="Open channel">
+          <span class="cName" id="watchChannel"></span><br><span class="cSub" id="watchSubs"></span></button>
+        <div class="spacer"></div>
+        <button class="subBtn" id="watchSubBtn" type="button">Subscribe</button>
+      </div>
+      <div class="actionsRow">
+        <button class="actBtn" id="likeBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21h4V9H2v12Zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.2A2.5 2.5 0 0 0 12.2 1L6 7.2V21h12.3a2 2 0 0 0 1.9-1.4l1.7-7A2 2 0 0 0 22 10Z"/></svg><span id="likeCount">Like</span></button>
+        <button class="actBtn" id="dislikeBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" style="transform:rotate(180deg)"><path d="M2 21h4V9H2v12Zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.2A2.5 2.5 0 0 0 12.2 1L6 7.2V21h12.3a2 2 0 0 0 1.9-1.4l1.7-7A2 2 0 0 0 22 10Z"/></svg>Dislike</button>
+        <button class="actBtn" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V5l7 7-7 7v-4.1C7 15 4.5 16.5 3 20c0-7 4-10 11-11Z"/></svg>Share</button>
+        <button class="actBtn" id="saveBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2Z"/></svg><span id="saveLabel">Save</span></button>
+      </div>
+      <div class="descBox" id="descBox"></div>
+      <div class="comments">
+        <h3 id="commentsHead">Comments</h3>
+        <div class="comment"><span class="chanAvatar" style="background:#0d9b6c">P</span>
+          <span><span class="pin">📌 Pinned comment</span><br><b>@papa</b>
+          <p>Great choice, Urbar! Tell me one new thing you learned after watching. 🚀</p></span></div>
+        <div class="comment"><span class="chanAvatar" style="background:#c2188f">M</span>
+          <span><b>@mama</b><p>Watch, learn, then come and teach us! ❤️</p></span></div>
+        <div class="comment"><span class="chanAvatar" style="background:#0e86c8">U</span>
+          <span><b>@urbar</b><p>I love this one! ⭐</p></span></div>
+      </div>
+    </div></div>
+    <aside class="upNext">
+      <div class="upChips"><span class="upChip on">All</span><span class="upChip">From this channel</span><span class="upChip">Related</span></div>
+      <div class="grid" id="upNextGrid"></div>
+    </aside>
+    </div>
+  </div>
+</div>
+
+<button id="resumeBtn" type="button" hidden>▶&nbsp; Tap to keep watching</button>
+
+<div class="overlay" id="eyeOverlay" hidden>
+  <div class="sheet eyeSheet" id="eyeSheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="eyeTitle" aria-describedby="eyeText">
+    <div class="breakArt" aria-hidden="true">👀🌳</div>
+    <h2 id="eyeTitle">Eye break!</h2>
+    <p id="eyeText">Look at something far, far away — a tree, a cloud, the Moon. Your video is paused and will continue right where it left off.</p>
+    <div class="eyeMeta" id="eyeMeta">Every 20 minutes · 30-second eye rest</div>
+    <div class="countBig" id="eyeCount" aria-hidden="true">30</div>
+    <div class="eyeProgress" aria-hidden="true"><div id="eyeProgressBar"></div></div>
+    <p id="eyeStatus" role="timer" aria-live="off">Look far, far away… back in 30 seconds</p>
+  </div>
+</div>
+
+
+<div class="overlay" id="gateOverlay" hidden style="z-index:9998;background:linear-gradient(160deg,#0b1026,#1b2a6b);display:flex;align-items:center;justify-content:center;position:fixed;inset:0">
+  <div style="background:#fff;border-radius:24px;padding:28px 24px;max-width:520px;width:92%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)">
+    <div style="font-size:44px">⭐</div>
+    <div id="gateProgress" style="color:#888;font-size:14px;margin:4px 0 10px"></div>
+    <h2 id="gateQ" style="font-size:24px;line-height:1.5;margin:0 0 18px;color:#111"></h2>
+    <div id="gateOpts" style="display:flex;flex-direction:column;gap:12px"></div>
+    <p id="gateMsg" style="min-height:24px;font-size:17px;margin:14px 0 0;color:#2e8b2e"></p>
+  </div>
+</div>
+<div class="overlay" id="minutesOverlay" hidden style="z-index:9997;background:linear-gradient(160deg,#10260b,#2a6b1b);display:flex;align-items:center;justify-content:center;position:fixed;inset:0">
+  <div style="background:#fff;border-radius:24px;padding:32px 24px;max-width:480px;width:92%;text-align:center">
+    <div style="font-size:52px">🌳</div>
+    <h2 style="color:#111">आजको समय सकियो!</h2>
+    <p style="color:#444;font-size:17px;line-height:1.6">अब बाहिर खेल्ने, पढ्ने वा परिवारसँग समय बिताउने बेला भयो।<br>Time is finished for now. See you later!</p>
+  </div>
+</div>
+<script>
+"use strict";
+/* =====================================================================
+   EDITABLE DATA BLOCK — everything Muse edits on Santosh's request
+   lives here: texts, categories, videos, channels.
+   ===================================================================== */
+var DEFAULT_CONFIG = {
+  version: 3,
+  texts: {
+    appTitle: "YouTube",
+    subtitle: "",
+    eyeTitle: "Eye break!",
+    eyeText: "Look at something far, far away — a tree, a cloud, the Moon. Your video is paused and will continue right where it left off."
+  },
+  categories: [
+    {name:"Space",           icon:"planet", color:"#5b4bdb"},
+    {name:"Engineering",     icon:"gear",   color:"#e06a00"},
+    {name:"Earth",           icon:"globe",  color:"#0d9b6c"},
+    {name:"Math & Learning", icon:"math",   color:"#0e86c8"},
+    {name:"Origami",         icon:"crane",  color:"#c2188f"},
+    {name:"Stories",         icon:"book",   color:"#8a5a00"},
+    {name:"Movement",        icon:"move",   color:"#2e8b2e"},
+    {name:"Nepali",          icon:"music",  color:"#d6455b"}
+  ],
+  videos: [
+    {id:"6HKRqAuzqVU", title:"You Think You're Sitting Still? Look Again", cat:"Space", src:"The Far Dark · 0:40"},
+    {id:"0BiS1z3IIDQ", title:"Every Speed You're Moving at Right Now", cat:"Space", src:"How Wonders Work · 1:53"},
+    {id:"8sZbAhjPa4w", title:"How Fast Are You REALLY Moving Through Space?", cat:"Space", src:"YFGBtv · 4:27"},
+    {id:"xVSylTWxH6Q", title:"Class 4 Maths: Decimals — Complete Chapter", cat:"Math & Learning", src:"Learning Notebook · 30:51"},
+    {id:"pFAXxUGt0r0", title:"Channel Tunnel — The Mind-blowing Engineering Behind It", cat:"Engineering", src:"Sabin Civil Engineering · 18:11"},
+    {id:"VpJ4AjsYp4A", title:"Burj Khalifa — The Secrets of Its Incredibly Strong Foundation", cat:"Engineering", src:"Sabin Civil Engineering · 7:45"},
+    {id:"jh79YSCC8mM", title:"The Engineering Marvel Called Panama Canal", cat:"Engineering", src:"Sabin Civil Engineering · 14:39"},
+    {id:"98DXe3uKwfc", title:"Understanding Anti-lock Braking System (ABS)", cat:"Engineering", src:"Sabin Civil Engineering · 6:48"},
+    {id:"0-oQRSViZQE", title:"How Does a Mars Rover Work? (Perseverance)", cat:"Space", src:"Jared Owen · 16:32"},
+    {id:"D5XPuS-Y0fg", title:"The Final Images We Will Ever See of Pluto and Arrokoth", cat:"Space", src:"Astrum · 30:58"},
+    {id:"XjwF-STGtfE", title:"The Fastest Train Ever Built — SCMaglev, Complete Physics", cat:"Engineering", src:"Sabin Civil Engineering · 11:34"},
+    {id:"sftkP4CjjZs", title:"How Does a Combination Lock Work?", cat:"Engineering", src:"Jared Owen · 4:47"},
+    {id:"u4tzK89ZfmA", title:"Everything We Know About 'Oumuamua", cat:"Space", src:"Astrum · 31:13"},
+    {id:"cBG2S8FW5KM", title:"What's Inside of the Gateway Arch?", cat:"Engineering", src:"Jared Owen · 15:36"},
+    {id:"oKMUUjWzxGg", title:"Can You Guess the Fruit by Emoji?", cat:"Math & Learning", src:"Learning Notebook · 8:45"},
+    {id:"lRNv4uM6auI", title:"How Does a VCR Work?", cat:"Engineering", src:"Jared Owen · 13:45"},
+    {id:"QKae1k1BDdA", title:"A Brie(f) History of Cheese", cat:"Math & Learning", src:"TED-Ed · 5:34"},
+    {id:"rKp4pe92ljg", title:"How Does an Elevator Work?", cat:"Engineering", src:"Jared Owen · 11:33"},
+    {id:"yWO-cvGETRQ", title:"Why Black Holes Could Delete the Universe — The Information Paradox", cat:"Space", src:"Kurzgesagt · 10:13"},
+    {id:"4_aOIA-vyBo", title:"Three Ways to Destroy the Universe", cat:"Space", src:"Kurzgesagt · 6:17"},
+    {id:"suIAo0EYwOE", title:"Tesla Valve — The Complete Physics", cat:"Engineering", src:"Sabin Civil Engineering · 6:02"},
+    {id:"BVnrD9m3nSI", title:"How Does an Oscillating Fan Work?", cat:"Engineering", src:"Jared Owen · 7:00"},
+    {id:"9tbxDgcv74c", title:"What If You Detonated a Nuclear Bomb in the Marianas Trench?", cat:"Earth", src:"Kurzgesagt · 6:03"},
+    {id:"8eGiQvDRcas", title:"Everyday Astronaut Turned His Love for Space into a Dream Job", cat:"Space", src:"Emily Calandrelli · 9:15"},
+    {id:"jtqKflVPfoQ", title:"Olaf's Frozen Adventure — Full Episode", cat:"Stories", src:"Disney Kids · 21:43"},
+    {id:"xPp8R64YEHQ", title:"How Engineers Think Differently", cat:"Engineering", src:"Brick Experiment Channel · 1:11"},
+    {id:"X8DwNa3YCwo", title:"Buzz and Woody's Brave New Adventure", cat:"Stories", src:"Disney Kids · 3:11"},
+    {id:"9zSn_qIS2Fc", title:"Earth Is Eating Itself", cat:"Earth", src:"Cleo Abram · 0:48"},
+    {id:"uJ0jRECxVqE", title:"Tinker Bell Teaches Lizzy How to Fly", cat:"Stories", src:"Disney Kids · 3:03"},
+    {id:"lG4atCDzv0E", title:"There's Something Weird Inside Mars", cat:"Space", src:"Cleo Abram · 1:12"},
+    {id:"NdR3zM-4baA", title:"Rapunzel Makes a Deal with Flynn Rider", cat:"Stories", src:"Disney Kids · 2:59"},
+    {id:"9GdK1ZAUaCQ", title:"What If You Dig a Hole Through the Earth?", cat:"Earth", src:"Cleo Abram · 0:50"},
+    {id:"zxqQ4G0NOhI", title:"A Mini-Jet Near the Milky Way's Supermassive Black Hole", cat:"Space", src:"NASA Goddard"},
+    {id:"6VqG3Jazrfs", title:"Introduction to the James Webb Space Telescope", cat:"Space", src:"JWST"},
+    {id:"V7ALNPxsKeA", title:"4 Brand New Hubble Images", cat:"Space", src:"Hubble"},
+    {id:"ke460IeOaFg", title:"Gaia's New Map of Our Galaxy", cat:"Space", src:"ESA"},
+    {id:"Fw17N3rdN7s", title:"Juice's Journey and Jupiter System Tour", cat:"Space", src:"ESA"},
+    {id:"stFJjVGKSWw", title:"Cassini–Huygens: The Historic Adventure", cat:"Space", src:"ESA"},
+    /* Latest uploads pulled 20 Dec 2026 from the 27 approved channels below
+       (channel RSS + Videos tab where RSS was mostly Shorts/live; Shorts, live
+       streams, ads, >45-minute and unsuitable titles filtered out; every video
+       verified embeddable). 10 new videos per resolved channel (Easy Origami
+       topped up with suitable older videos, as its latest uploads are mostly
+       paper weapons), Rebu Kids 0 (exact channel
+       not found). Interleaved so Home and Up Next stay mixed across channels. */
+    {id:"vPKpaM4msQU", title:"Jupiter's Moon Europa Is Nothing Like We Expected", cat:"Space", src:"Astrum · 26:50"},
+    {id:"IiccMHqXxVo", title:"So You Just Cut A Deep Sea Internet Cable", cat:"Earth", src:"Cleo Abram · 16:16"},
+    {id:"n-AA7ukxq18", title:"How the Dragonfly Mass Spectrometer (DraMS) Will Be Used To Explore the Surface Chemistry of Titan", cat:"Space", src:"Learn With NASA · 34:46"},
+    {id:"Q4gZugJKY0o", title:"Explore Aram Chaos on Mars with Mars Express", cat:"Space", src:"European Space Agency, ESA · 4:54"},
+    {id:"or7HNFrK3Lg", title:"Something Is Very Wrong Inside Neptune", cat:"Space", src:"Kurzgesagt – In a Nutshell · 14:00"},
+    {id:"eWx3rYKLOTo", title:"Ice on a string Science Experiment!", cat:"Math & Learning", src:"Emily Calandrelli · 2:48"},
+    {id:"0AqxJn_iLxs", title:"How the Orion Spacecraft works", cat:"Space", src:"Jared Owen · 14:43"},
+    {id:"guLLOHkn4lo", title:"SuperTurbo – The Ultimate Evolution of the Turbocharger?", cat:"Engineering", src:"Engineering Explained · 15:14"},
+    {id:"kIh5WTb7lsw", title:"Harvester Ants' Nest has Genius Architecture | My 3D Model Proved It", cat:"Earth", src:"Sabin Civil Engineering · 2:28"},
+    {id:"Byvy0rx1-MY", title:"6 Lego Walkers vs 6 Obstacles", cat:"Engineering", src:"Brick Experiment Channel · 4:20"},
+    {id:"Q64UAFCS3Jg", title:"The Secret Behind Airplane Meals | Made in a Day Full Episode | Airplane Meals", cat:"Earth", src:"Nat Geo Kids · 21:03"},
+    {id:"ry8_iEFa_Tk", title:"Class 3 Maths Multiplication", cat:"Math & Learning", src:"Learning Notebook · 22:10"},
+    {id:"wlzPEUpPeP8", title:"How to Publish a Personal Narrative | Final Draft for Grades 3, 4, and 5", cat:"Math & Learning", src:"GRASPhopper · 2:17"},
+    {id:"psQhnDWmiyE", title:"When Will Winter Begin?", cat:"Earth", src:"Homeschool Pop · 2:57"},
+    {id:"sX1opOQa2s8", title:"Guess the Animal Home 🐮🦁🌊 | Animal Habitat Puzzle for Kids 🏡🧩 | Where Do Animals Live? 🤔| Yes or No?", cat:"Math & Learning", src:"Preschool Genius - Educational Videos · 10:26"},
+    {id:"42tjLk6QN5A", title:"Why Does Your Tongue Stick to a Frozen Pole? 🥶 | How to Unstick Safely?", cat:"Math & Learning", src:"Peekaboo Kidz · 5:17"},
+    {id:"j2IWjZe09q8", title:"Why does a microphone go eeeEEEeeeeEE? - Shannon Odell", cat:"Math & Learning", src:"TED-Ed · 6:25"},
+    {id:"sGH8q3C1z0k", title:"2026 Paper Airplane Contest Winners!!!", cat:"Origami", src:"Foldable Flight · 5:28"},
+    {id:"GNkShEsdTDo", title:"Origami Blinking Skull💀 Boo! Transforms to Cool and More!", cat:"Origami", src:"Jeremy Shafer Origami · 20:46"},
+    {id:"b5J85HTmYnE", title:"【折り紙】簡単！横向きひつじのポチ袋 /平面飾りに使える足つきアレンジも", cat:"Origami", src:"kamikey origami · 11:42"},
+    {id:"D5_x_AXYUio", title:"I Made Shai-Hulud! The Legendary DUNE Sandworm!", cat:"Origami", src:"Easy Origami · 23:34"},
+    {id:"M1TIzFN4quA", title:"Superwings | Best | Wildlife Adventures | Best Episode Collection", cat:"Stories", src:"Super Wings · 44:09"},
+    {id:"SF0UV_uUx3k", title:"Peter Rabbit - Flying Rabbits | Cartoons for Kids", cat:"Stories", src:"Peter Rabbit · 42:44"},
+    {id:"dICE5peOIlE", title:"You're Kidding Me! | Rapunzel's Tangled Adventure S2 E20 | Full Episode", cat:"Stories", src:"Disney Kids · 22:38"},
+    {id:"5qLPHeYLHuQ", title:"How to Make a Worry Box | Mindfulness for Kids | Cosmic Kids Zen Den", cat:"Movement", src:"Cosmic Kids Yoga · 5:06"},
+    {id:"67oC4XnjjDM", title:"घाम पानी I स्यालको बिहे I Syal Ko Bihe I Laxmi Prasad Bhetwal I Rubin Shrestha I Ribu Rhymes", cat:"Nepali", src:"Ribu Rhymes - Early Learning & Nepali · 3:44"},
+    {id:"O7_YUh7aiOk", title:"We Just Observed Empty Space Behaving Like a Crystal, and It Confirms a Strange Theory", cat:"Space", src:"Astrum · 19:43"},
+    {id:"eNkxTjirY-Q", title:"The Sun Is Weirder Than You Think", cat:"Space", src:"Cleo Abram · 18:14"},
+    {id:"AIxqJJOUIKs", title:"Surprisingly STEM: Electronic Technician", cat:"Space", src:"Learn With NASA · 6:37"},
+    {id:"5yJpMKjLqsI", title:"The epic adventures of BepiColombo | Part 3: Hello Mercury!", cat:"Space", src:"European Space Agency, ESA · 4:20"},
+    {id:"_y9JuojAIg0", title:"We Finally Know More About Humanity’s First Civilization", cat:"Math & Learning", src:"Kurzgesagt – In a Nutshell · 17:30"},
+    {id:"IO-cYbmzlcI", title:"How to make HOT ICE!", cat:"Math & Learning", src:"Emily Calandrelli · 14:34"},
+    {id:"ucyw6GVifCE", title:"How a Boat-Lifting Wheel works", cat:"Engineering", src:"Jared Owen · 17:15"},
+    {id:"Zx-22h3YMgw", title:"20 Innovations That Changed Cars Forever – Part 2", cat:"Engineering", src:"Engineering Explained · 27:04"},
+    {id:"LA0_U_3Ac4k", title:"Jeddah Tower has Restarted, But...", cat:"Engineering", src:"Sabin Civil Engineering · 24:37"},
+    {id:"sLaRmSGkSt8", title:"Building a Lego-powered Submarine 5.0 - moving weight for pitch control", cat:"Engineering", src:"Brick Experiment Channel · 8:18"},
+    {id:"-ONdXFdzz18", title:"Which Wild Cat LOVES Water? 💦 🐆 Animal Facts for Kids I Nat Geo Kids", cat:"Earth", src:"Nat Geo Kids · 3:39"},
+    {id:"ma9aiOV6ZKY", title:"Swami Vivekananda - A Voice of India", cat:"Math & Learning", src:"Learning Notebook · 13:40"},
+    {id:"zlTWifG7fbU", title:"Personal Narrative Titles | How to Write a Title | Small Moment Titles for Grades 3, 4, & 5", cat:"Math & Learning", src:"GRASPhopper · 2:57"},
+    {id:"lDvnid95zLU", title:"Inches, Feet, and Yards for Kids | Standard Measurements Lesson", cat:"Math & Learning", src:"Homeschool Pop · 10:11"},
+    {id:"XiTMbx4df_8", title:"Fruit Painting Adventure 🍎🎨 | Guess The Fruit Name 🤔 | Satisfying Magic Color Kids Art & Craft 🖌️🫟", cat:"Math & Learning", src:"Preschool Genius - Educational Videos · 11:27"},
+    {id:"I8JsO1K9oh8", title:"What Happens If You Never Clean Your Nose? 😱 | Why Is Nose Cleaning Important?", cat:"Math & Learning", src:"Peekaboo Kidz · 6:14"},
+    {id:"hrISPUpa3sc", title:"How to walk correctly - Allegra Pearl", cat:"Math & Learning", src:"TED-Ed · 5:41"},
+    {id:"3Lu18G5w4ls", title:"BEST Bird Paper Airplane that Flaps as it Flies!!! How to make Blackbird!", cat:"Origami", src:"Foldable Flight · 10:21"},
+    {id:"mwwflAQ6pNA", title:"How to Make an Origami Pokeball | No Glue Needed! (One Sheet Only!) AND Mimikyu Finger Puppet too!", cat:"Origami", src:"Jeremy Shafer Origami · 28:27"},
+    {id:"k4-A2SIFLj0", title:"【折り紙】一枚で簡単！ひつじのポチ袋 ＜お年玉やお菓子を入れて新年のご挨拶に使える＞", cat:"Origami", src:"kamikey origami · 6:19"},
+    {id:"Z0hZog6HB1E", title:"WINGED DRAGON Made Entirely From Paper!", cat:"Origami", src:"Easy Origami · 11:25"},
+    {id:"6xSRPx7Tcio", title:"Superwings | S10 | Snap's Super Cool Camera | Save the World | Ep.10", cat:"Stories", src:"Super Wings · 11:08"},
+    {id:"ePFWrD9QigA", title:"Peter Rabbit - Worm Your Way Out of This! | Cartoons for Kids", cat:"Stories", src:"Peter Rabbit · 22:19"},
+    {id:"jR8I1MZXm5Y", title:"Anna and Elsa Learn The Truth About Their Parents 👪 | Disney’s Frozen 2", cat:"Stories", src:"Disney Kids · 3:16"},
+    {id:"ChjkNGtPBmo", title:"The Girellifly | Jaime's Yoga Adventures! | Kids Animated Yoga", cat:"Movement", src:"Cosmic Kids Yoga · 15:10"},
+    {id:"vAChqaK9t8M", title:"के कै को कौ | बाह्रखरी I नेपाली वर्णमाला I शोभा कडरिया कोइराला | नेपाली वर्णमाला", cat:"Nepali", src:"Ribu Rhymes - Early Learning & Nepali · 8:52"},
+    {id:"FareRA_7MRE", title:"The Universe's Biggest Mystery Just Got Closer to Home", cat:"Space", src:"Astrum · 24:25"},
+    {id:"yWgHx0HE8m8", title:"Something’s Happening to the Ozone Hole", cat:"Earth", src:"Cleo Abram · 16:09"},
+    {id:"LFVMB8VWhJw", title:"Astronaut Q&A with Florida Students: What Does a Thunderstorm Look Like From Space?", cat:"Space", src:"Learn With NASA · 21:29"},
+    {id:"IHPz5mKYnHQ", title:"BepiColombo now has two spacecraft at Mercury", cat:"Space", src:"European Space Agency, ESA · 3:15"},
+    {id:"PqtggjVAi8M", title:"How Are Memories Stored Inside Your Brain?", cat:"Math & Learning", src:"Kurzgesagt – In a Nutshell · 13:56"},
+    {id:"3SXlQo4_dMk", title:"Spiral Christmas Tree Convection science experiment!", cat:"Math & Learning", src:"Emily Calandrelli · 6:19"},
+    {id:"7QsgPiLe_Q0", title:"How does a Spiral Escalator work?", cat:"Engineering", src:"Jared Owen · 11:56"},
+    {id:"UzbrnZ-zWkk", title:"20 Innovations That Changed Cars Forever – Part 1", cat:"Engineering", src:"Engineering Explained · 24:56"},
+    {id:"TvjY0ihchYs", title:"This Impossible Tunnel Will Transform Europe Completely | Fehmarnbelt", cat:"Engineering", src:"Sabin Civil Engineering · 20:11"},
+    {id:"4w0pygfLamI", title:"Requested Lego Experiments 6", cat:"Engineering", src:"Brick Experiment Channel · 3:34"},
+    {id:"CAh9fn423hI", title:"Amazing Animal Adventures Around the World! | Jack Hanna's Passport Full Episode", cat:"Earth", src:"Nat Geo Kids · 19:55"},
+    {id:"VjWAhPVVGZ8", title:"Class 6 Unity in Diversity or Many in the One | Class 6 Exploring Society India and Beyond Chapter 8", cat:"Math & Learning", src:"Learning Notebook · 27:27"},
+    {id:"19xbnWW_8Vg", title:"How to Edit a Personal Narrative | Editing Checklist (Grades 3, 4, & 5)", cat:"Math & Learning", src:"GRASPhopper · 7:39"},
+    {id:"YPdfBOMP5Ng", title:"A Tasty Snack That Hides Inside Pumpkins!", cat:"Earth", src:"Homeschool Pop · 2:57"},
+    {id:"q2MA3lAnOsY", title:"GUESS THE PROFESSION! 🔍Can You Identify These Jobs by Their Tools? | Learn Jobs With Puzzle for Kids", cat:"Math & Learning", src:"Preschool Genius - Educational Videos · 10:49"},
+    {id:"Au7BadsQKug", title:"Why We Need Dung Beetles? | Amazing Facts About Incredible Creatures", cat:"Earth", src:"Peekaboo Kidz · 6:12"},
+    {id:"1IVlILdETAw", title:"What happens if you accidentally eat moldy food? - Josephine Wee", cat:"Math & Learning", src:"TED-Ed · 5:37"},
+    {id:"oGyPx3KIHUc", title:"EPIC Paper Jet that Flies Really Far!!! — How to make Orca, designed by Evan Smithson", cat:"Origami", src:"Foldable Flight · 22:52"},
+    {id:"WSa2us9tVXQ", title:"Origami Piku from Pikuniku (Nintendo Switch)", cat:"Origami", src:"Jeremy Shafer Origami · 8:37"},
+    {id:"znvxR-U_DYs", title:"【干支折り紙】ひつじの置き飾り", cat:"Origami", src:"kamikey origami · 8:40"},
+    {id:"6NXGt1auD_o", title:"I Added a SUBMARINE to My Paper Navy!", cat:"Origami", src:"Easy Origami · 12:08"},
+    {id:"8CREeVQK7Gg", title:"Superwings | Best | Amazing Performances | Best Episode Collection", cat:"Stories", src:"Super Wings · 44:10"},
+    {id:"OrSvFhdQQe0", title:"Peter Rabbit - Lonely Cottontail | Cartoons for Kids", cat:"Stories", src:"Peter Rabbit · 40:47"},
+    {id:"nx14DgFcjgI", title:"Scrooge McDuck Surprises Mickey on Christmas! 🎁🎄| Mickey’s A Christmas Carol", cat:"Stories", src:"Disney Kids · 3:09"},
+    {id:"BkRN9WTQcOE", title:"Big Boingy Boing | Jaime's Yoga Adventures! | Kids Animated Yoga", cat:"Movement", src:"Cosmic Kids Yoga · 15:03"},
+    {id:"25QSUcDWAlw", title:"New Dashain Song I Dashain Aayo Hai Sathiharu | दशैं आयो है साथीहरु | Dashain 2083 l Ribu Rhymes", cat:"Nepali", src:"Ribu Rhymes - Early Learning & Nepali · 4:06"},
+    {id:"oe7ot4_DI1I", title:"Scientists Just Announced There Could Be Life on Venus", cat:"Space", src:"Astrum · 28:50"},
+    {id:"GjDlPhwsdCs", title:"The Massive Machine Hidden in the Deep Ocean", cat:"Earth", src:"Cleo Abram · 15:55"},
+    {id:"Wa0accNf74o", title:"Skilled Trades at NASA: Building the Future of Space Exploration", cat:"Space", src:"Learn With NASA · 4:07"},
+    {id:"ZsrJxAJLUyc", title:"The BepiColombo mission, explained", cat:"Space", src:"European Space Agency, ESA · 5:31"},
+    {id:"dl0-TveDDGA", title:"Our Minds Are Weirder than You Think", cat:"Math & Learning", src:"Kurzgesagt – In a Nutshell · 12:22"},
+    {id:"5o12cuGDZ0w", title:"Extract DNA from a strawberry!", cat:"Math & Learning", src:"Emily Calandrelli · 8:43"},
+    {id:"u2qs-l0vgGw", title:"How did the Lunar Roving Vehicle work? (NASA)", cat:"Space", src:"Jared Owen · 16:08"},
+    {id:"c-dNL_M_-2s", title:"Can Ferrari’s Clever Solution Save The Manual?", cat:"Engineering", src:"Engineering Explained · 19:23"},
+    {id:"lqNluizQ3oE", title:"Three Gorges: How 40 Billion Tons of Water Shifted the Earth’s Axis", cat:"Engineering", src:"Sabin Civil Engineering · 27:49"},
+    {id:"H8_QzHJcOhs", title:"7 Fast Guitar Solos on a Lego Guitar... (99% Edited)", cat:"Engineering", src:"Brick Experiment Channel · 7:22"},
+    {id:"5USid12glmI", title:"Funniest Pets and Wildlife 🤣 | AFV: Animal Edition Full Episode", cat:"Earth", src:"Nat Geo Kids · 44:10"},
+    {id:"IdSbgVPYr18", title:"Class 6 Symmetry | Class 6 maths Ganita Prakash chapter 9", cat:"Math & Learning", src:"Learning Notebook · 41:52"},
+    {id:"4nfxkbfDTgU", title:"How to Revise a Personal Narrative | Word Choice & Transition Words (Grades 3, 4, & 5)", cat:"Math & Learning", src:"GRASPhopper · 7:22"},
+    {id:"HIABLFc7EXA", title:"What Is an Acorn's Cap Called?", cat:"Earth", src:"Homeschool Pop · 2:51"},
+    {id:"IpmmtjPZ-78", title:"Dinosaur Painting Adventure | Fun Dinosaur Art & Craft Activity for Kids | T-Rex, Triceratops & More", cat:"Math & Learning", src:"Preschool Genius - Educational Videos · 12:14"},
+    {id:"Q-cngszNqKk", title:"What If Earth Had Two Moons? 🌕| What Would Happen to Earth? | Science Explained", cat:"Space", src:"Peekaboo Kidz · 6:25"},
+    {id:"dkocGur84i8", title:"The three words that power every device you own - Lane Gunderman", cat:"Math & Learning", src:"TED-Ed · 5:50"},
+    {id:"l955AZtJqdM", title:"How to Make the BEST Tube Paper Airplane in 1 Minute (60 Seconds)!!!", cat:"Origami", src:"Foldable Flight · 1:45"},
+    {id:"uVNUtZunYO0", title:"Origami Verity Monster Face with Wide Open Mouth!", cat:"Origami", src:"Jeremy Shafer Origami · 8:33"},
+    {id:"We2_hS4tGgw", title:"【折り紙】ひつじだるま", cat:"Origami", src:"kamikey origami · 13:05"},
+    {id:"TeWuTl2ZjcQ", title:"⚓ How to Make a Realistic Paper Battleship — no Glue! ⚓", cat:"Origami", src:"Easy Origami · 11:42"},
+    {id:"ZIfwIN6172I", title:"Superwings | S10 | Break the Ice, Save the Nessies! | Save the World | Ep.9", cat:"Stories", src:"Super Wings · 11:08"},
+    {id:"WCg0tyLeFR4", title:"Peter Rabbit - Camping by the Lake | Cartoons for Kids", cat:"Stories", src:"Peter Rabbit · 22:09"},
+    {id:"4MZbHzo0O5s", title:"Puppy Love | Goof Troop S1 E20 | Full Episode", cat:"Stories", src:"Disney Kids · 22:44"},
+    {id:"nAxB65X4mnI", title:"The Grinch Yoga Adventure | Christmas Yoga for Kids!", cat:"Movement", src:"Cosmic Kids Yoga · 12:21"},
+    {id:"Kqx_yUB5SDY", title:"Nachdai Dus Wota I नाच्दै दस ओटा भ्यागुता I Dancing Frogs | Counting I Laxmi Pd Bhetwal I Babina", cat:"Nepali", src:"Ribu Rhymes - Early Learning & Nepali · 6:14"},
+    {id:"NiVGpee8M7s", title:"What Voyager 1 Found Beyond the Edge of Our Solar System", cat:"Space", src:"Astrum · 31:25"},
+    {id:"XfGEMCb6BQU", title:"What's Hidden Under Antarctica?", cat:"Earth", src:"Cleo Abram · 18:49"},
+    {id:"EYWehMbxUJM", title:"Mars and Earth, Alike as Two Peas in a Pod?", cat:"Space", src:"Learn With NASA · 36:22"},
+    {id:"72nUP-tkm7s", title:"Zoom into Euclid’s 500 gigapixel mosaic of the Universe", cat:"Space", src:"European Space Agency, ESA · 3:17"},
+    {id:"h3DCdWyb0cc", title:"The Most Insane Megaproject You Never Heard About", cat:"Engineering", src:"Kurzgesagt – In a Nutshell · 13:06"},
+    {id:"CO4pgmjTmWc", title:"Honeycomb science experiment!", cat:"Math & Learning", src:"Emily Calandrelli · 8:10"},
+    {id:"VRpHuznm0j0", title:"How does a Spacesuit work? (NASA)", cat:"Space", src:"Jared Owen · 13:01"},
+    {id:"n97m8S3jSKI", title:"Ducati's Secret To A Higher Redline — It's Not Desmo!", cat:"Engineering", src:"Engineering Explained · 15:59"},
+    {id:"RoA_p_Wr84Y", title:"Leaning Tower of Pisa | The Incredible Physics behind its Lean", cat:"Engineering", src:"Sabin Civil Engineering · 15:08"},
+    {id:"Ht99eQYwpaI", title:"Making Lego Car WIN Tug-of-War", cat:"Engineering", src:"Brick Experiment Channel · 3:04"},
+    {id:"Bh9CiVuFFmA", title:"Wildest Animals of America's National Parks! 🦬🐊 Animal Facts for Kids", cat:"Earth", src:"Nat Geo Kids · 2:58"},
+    {id:"rHCca55w1pE", title:"The Bees of Golden Garden", cat:"Stories", src:"Learning Notebook · 15:07"},
+    {id:"p1vG6OXMyMQ", title:"How to Draft a Personal Narrative Essay | Step-by-Step Small Moment Writing for Grades 3, 4, & 5", cat:"Math & Learning", src:"GRASPhopper · 2:56"},
+    {id:"nXshD8Bz7Ac", title:"How Do Pine Cones Help Grow New Trees?", cat:"Earth", src:"Homeschool Pop · 3:06"},
+    {id:"9LRERRgHAyM", title:"Can You Name All The Body Parts? | Learn Human Body Part with Fun Puzzle for Kids | Head, Eyes, Nose", cat:"Math & Learning", src:"Preschool Genius - Educational Videos · 13:38"},
+    {id:"AjXd2ZRRENQ", title:"What Are Platelets?🩸| How Do Platelets Help Stop Bleeding? | Human Blood Explained | Dr. Binocs", cat:"Math & Learning", src:"Peekaboo Kidz · 5:57"},
+    {id:"aDblEBU41nA", title:"Why is pepper such a popular spice? - Carolyn Beans", cat:"Math & Learning", src:"TED-Ed · 4:56"},
+    {id:"RH6MKSzOir4", title:"EASY Jet Paper Airplane that Flies OVER 100 Feet!!! How to Make Vanguard, by Evan Smithson", cat:"Origami", src:"Foldable Flight · 11:31"},
+    {id:"AxibCHKUVRo", title:"Origami Verity Monster Flicker - Hello I'm Verity!", cat:"Origami", src:"Jeremy Shafer Origami · 10:04"},
+    {id:"67we8J1k_2Y", title:"【ひつじ折り紙】牡羊", cat:"Origami", src:"kamikey origami · 14:59"},
+    {id:"U7a8EM7k7uY", title:"Realistic F-117 Nighthawk Papercraft Tutorial", cat:"Origami", src:"Easy Origami · 12:54"},
+    {id:"AGQW7M3J-LM", title:"Superwings | S10 | Egyptian Prince & Pyramid Adventure Part 2 | Save the World | Ep.8", cat:"Stories", src:"Super Wings · 11:08"},
+    {id:"jLPkxFrOP6g", title:"Peter Rabbit - Sweet Friendship Moments | Cartoons for Kids", cat:"Stories", src:"Peter Rabbit · 44:52"},
+    {id:"gSRw-BPdcIk", title:"Wolverine Babysits The Avengers 🍼 | Marvel’s The Super Hero Squad Show", cat:"Stories", src:"Disney Kids · 3:03"},
+    {id:"xgOcLt8y50c", title:"Giggle Blossom | Jaime's Yoga Adventures! | Kids Animated Yoga", cat:"Movement", src:"Cosmic Kids Yoga · 15:15"},
+    {id:"oKZvTgiU1U4", title:"बाह्रखरी I क, का, कि, कि I नेपाली वर्णमाला I शोभा कडरिया कोइराला I आकार, इकार, ऊकार सिकाइ", cat:"Nepali", src:"Ribu Rhymes - Early Learning & Nepali · 9:02"},
+    {id:"MS8eLbSvb3c", title:"We Finally Know Why 1000s of Dead Stars Are Missing From Our Galactic Core", cat:"Space", src:"Astrum · 23:21"},
+    {id:"0HlLwG2xN_c", title:"The New Hunt for the Colossal Squid", cat:"Earth", src:"Cleo Abram · 18:13"},
+    {id:"nxHHJt-6gZg", title:"Astronaut Q&A with Florida Students: What Place on Earth Would You Photograph From Space?", cat:"Space", src:"Learn With NASA · 20:45"},
+    {id:"BvjWVyde5Ns", title:"10 asteroid mysteries that ESA's Hera mission will explore", cat:"Space", src:"European Space Agency, ESA · 7:32"},
+    {id:"pHJIhxZEoxg", title:"Why Are There No Holes Around Trees?", cat:"Earth", src:"Kurzgesagt – In a Nutshell · 11:20"},
+    {id:"MpffBb_oST0", title:"Make Ice Cream in a Bag!", cat:"Math & Learning", src:"Emily Calandrelli · 5:55"},
+    {id:"jvhdNuiyNOI", title:"Building the Space Station Truss Structure", cat:"Space", src:"Jared Owen · 19:18"},
+    {id:"aeMQfA45LN8", title:"Porsche Actually Solved Wireless Charging", cat:"Engineering", src:"Engineering Explained · 22:22"},
+    {id:"gj00yIRDatY", title:"Inside the Impossible Kansai Airport – Japan’s $20B Floating Mega Project", cat:"Engineering", src:"Sabin Civil Engineering · 16:22"},
+    {id:"LAIG8-wzrBg", title:"23 Lego Vehicles Tug-Of-War", cat:"Engineering", src:"Brick Experiment Channel · 2:46"},
+    {id:"kww3PwoWtMs", title:"Weirdest Animal Names Around the World! | You're Called What?! Full Episode", cat:"Earth", src:"Nat Geo Kids · 26:45"},
+    {id:"mHVCG-RUmfw", title:"The Tiny Dragon in the Backyard", cat:"Stories", src:"Learning Notebook · 13:54"},
+    {id:"Ehjf0ef7hi0", title:"How to Write a Personal Narrative Ending for Kids in Grades 3, 4, and 5", cat:"Math & Learning", src:"GRASPhopper · 4:49"},
+    {id:"dN0rdptUfas", title:"How Do Leaves Change Color in Fall?", cat:"Earth", src:"Homeschool Pop · 2:41"},
+    {id:"ZQQ0A7F71cU", title:"COLORFUL MAGICAL WATERSCAPE CREATION! 🤯💦 What Colors & Animals are these? 🦄 | Guessing Game for Kids", cat:"Math & Learning", src:"Preschool Genius - Educational Videos · 10:00"},
+    {id:"ZGkzy1MMHFM", title:"Winter Related Facts for Kids | How to Survive Winter? | Snowflakes, Winter Storms & more", cat:"Earth", src:"Peekaboo Kidz · 35:05"},
+    {id:"nBVuemyrMgE", title:"Is salt the most important ingredient in history? - Carolyn Beans", cat:"Math & Learning", src:"TED-Ed · 5:09"},
+    {id:"lfRFa-qEQbk", title:"Make a VERY EASY Paper Airplane Glider in 1 Minute (60 seconds) — Atlas", cat:"Origami", src:"Foldable Flight · 1:52"},
+    {id:"MnzX_MGuDmY", title:"4 Models in One AND the Traditional Exploding Cup!", cat:"Origami", src:"Jeremy Shafer Origami · 3:23"},
+    {id:"HxgRC-twurs", title:"【折り紙】ひつじ", cat:"Origami", src:"kamikey origami · 15:21"},
+    {id:"0NhpwY4vwpM", title:"Superwings | S10 | Egyptian Prince & Pyramid Adventure Part 1 | Save the World | Ep.7", cat:"Stories", src:"Super Wings · 11:08"},
+    {id:"e60onFTYSpw", title:"🐰❄️ Peter Rabbit's Wild Winter Adventures! | WINTER | Cartoons for Kids", cat:"Stories", src:"Peter Rabbit · 14:24"},
+    {id:"3JLvVZzJAsI", title:"Pluto's Christmas Tree | Mickey Mouse and Friends: Classic Shorts", cat:"Stories", src:"Disney Kids · 6:49"},
+    {id:"FbNRtzkGaD4", title:"Bedtime Yoga for Kids ❄️ Snowy Snuggles | Yoga for Bedtime", cat:"Movement", src:"Cosmic Kids Yoga · 7:27"},
+    {id:"Ji2CbAu9x5g", title:"Ama Le Bhannu Bho | आमाले भन्नूभो I Family Member Song | Down Syndrome Kids I Nepali Children Song", cat:"Nepali", src:"Ribu Rhymes - Early Learning & Nepali · 3:21"},
+    {id:"aCZosHTmyPY", title:"We Found a Chemical on Titan We've Never Seen Before", cat:"Space", src:"Astrum · 29:10"},
+    {id:"LOn-mmezykQ", title:"Humanity’s Real Plan to Stop This Asteroid (Feat. Mark Rober)", cat:"Space", src:"Cleo Abram · 21:56"},
+    {id:"usfXJM5uAvk", title:"Habitation 101: What Makes a Habitation a Home", cat:"Space", src:"Learn With NASA · 30:14"},
+    {id:"wXf6fD76U0w", title:"Launch of Ariane 6 Flight VA271", cat:"Space", src:"European Space Agency, ESA · 3:37"},
+    {id:"zozEm4f_dlw", title:"Astronomy Is In Crisis...And It's Incredibly Exciting", cat:"Space", src:"Kurzgesagt – In a Nutshell · 11:21"},
+    {id:"TCK7OSgFaOM", title:"Diving Ketchup!", cat:"Math & Learning", src:"Emily Calandrelli · 4:59"},
+    {id:"O9E0Ljd2ML8", title:"New Shepard Rocket: Space and Back in 10 minutes", cat:"Space", src:"Jared Owen · 16:38"},
+    {id:"dxmxIsoV_Xo", title:"Don’t Hate — eCVTs Are Genius Transmissions!", cat:"Engineering", src:"Engineering Explained · 13:40"},
+    {id:"MNH0k4gz1Nk", title:"Crushing Pressure: The Mysteries of Mariana Trench", cat:"Earth", src:"Sabin Civil Engineering · 14:53"},
+    {id:"r41TqrJCjHQ", title:"Build & Test Lego Engines: W16, napier deltic, rotary, axial, V8 square pistons", cat:"Engineering", src:"Brick Experiment Channel · 11:58"},
+    {id:"oOLDIXq5n7k", title:"Nature's Ultimate Hide & Seek Masters! 🦎 Can You Spot Them All?", cat:"Earth", src:"Nat Geo Kids · 3:58"},
+    {id:"i1Z4WUx4GX4", title:"The King and the Foolish Monkey", cat:"Stories", src:"Learning Notebook · 7:40"},
+    {id:"Y-NzpX0TfBQ", title:"Personal Narrative Writing | Writing Strong Leads for Grades 3, 4, & 5", cat:"Math & Learning", src:"GRASPhopper · 6:16"},
+    {id:"KRK3BmXvIR8", title:"What Day Will Fall Begin?", cat:"Earth", src:"Homeschool Pop · 3:22"},
+    {id:"gpNTTLFCi1k", title:"Can You Name These Types of Vehicles? 🏍️ | Solve This Fun Transportation Learning Puzzle for Kids 🚒🤔", cat:"Math & Learning", src:"Preschool Genius - Educational Videos · 14:41"},
+    {id:"tZjeV76BI2s", title:"Rice Weevil Infestation & Life Cycle | How Rice Weevils Get into the Rice?", cat:"Earth", src:"Peekaboo Kidz · 5:57"},
+    {id:"8EtdC9Bjubk", title:"Can you solve the Billy Bonka riddle? - Edwin F. Meyer", cat:"Math & Learning", src:"TED-Ed · 6:13"},
+    {id:"WewJcPw8VOk", title:"EASY Jet Paper Airplane that Flies OVER 100 Feet!!! How to Make Dreadnought", cat:"Origami", src:"Foldable Flight · 10:49"},
+    {id:"2nGHPh7b6E4", title:"Origami Cube Box With Spiral Lid", cat:"Origami", src:"Jeremy Shafer Origami · 12:25"},
+    {id:"YThVMXkktiQ", title:"【折り紙】ひいらぎフレーム", cat:"Origami", src:"kamikey origami · 12:16"},
+    {id:"Ucie_ThEkEU", title:"Superwings | S10 | Super Insects Rescue Squad | Save the World | Ep.6", cat:"Stories", src:"Super Wings · 11:08"},
+    {id:"pndEfvYFvio", title:"Peter Rabbit's Cozy Winter Adventures! ❄️🐰 | 30+ Minutes | Cartoons for Kids", cat:"Stories", src:"Peter Rabbit · 33:27"},
+    {id:"kGA-HLdqUAM", title:"All's Well That Ends Wishing Well | The New Adventures of Winnie the Pooh S1 E26", cat:"Stories", src:"Disney Kids · 23:08"},
+    {id:"ER0MqatX3ro", title:"Melody Button | Jaime's Yoga Adventures! | Kids Animated Yoga", cat:"Movement", src:"Cosmic Kids Yoga · 15:09"},
+    {id:"cf4snrLApY8", title:"Hera Hera Sathi Kati Thulo Hathi I हेर हेर साथी | Elephant Song | Ribu Rhymes I Nepali Kids' Song", cat:"Nepali", src:"Ribu Rhymes - Early Learning & Nepali · 4:03"},
+    {id:"TOJAKmAk3NY", title:"The Impossible Reality Inside a Spinning Black Hole", cat:"Space", src:"Astrum · 25:17"},
+    {id:"qmQ_lQOBdq4", title:"Why NASA Is Sending This Truck To The Moon", cat:"Space", src:"Cleo Abram · 23:08"},
+    {id:"pmDN_ykA73k", title:"Surprisingly STEM: Telescope Engineer", cat:"Space", src:"Learn With NASA · 5:44"},
+    {id:"roKSIWtGMVU", title:"The space detectives arrive | The Incredible Adventures of the Hera Mission", cat:"Space", src:"European Space Agency, ESA · 4:22"},
+    {id:"ZSch_NgZpQs", title:"Trees Are So Weird", cat:"Earth", src:"Kurzgesagt – In a Nutshell · 11:27"},
+    {id:"GN4i3wGBPFM", title:"What makes a PLANET?", cat:"Space", src:"Emily Calandrelli · 10:16"},
+    {id:"irkAtqm-eCs", title:"How Roller Coasters Actually Work", cat:"Engineering", src:"Jared Owen · 15:49"},
+    {id:"R_NO0kApAqc", title:"Electric Turbos Are Here — Is It A Good Thing?", cat:"Engineering", src:"Engineering Explained · 18:01"},
+    {id:"8jaa_6J91go", title:"Sinkhole Physics : Why the Earth Swallows Itself?", cat:"Earth", src:"Sabin Civil Engineering · 9:01"},
+    {id:"sL37JqysXSI", title:"5 Lego Tracked Vehicles vs 6 Obstacles", cat:"Engineering", src:"Brick Experiment Channel · 3:23"},
+    {id:"ir2JIqBoF5I", title:"The Strangest Creatures in the Ocean... They Look Like Aliens! 🐙", cat:"Earth", src:"Nat Geo Kids · 2:59"},
+    {id:"dAROP-eOg3E", title:"Are you curious", cat:"Math & Learning", src:"Learning Notebook · 5:19"},
+    {id:"uuOl9YVGRCg", title:"How to Add Dialogue & Thoughts to a Personal Narrative for Kids in Grades 3, 4, & 5", cat:"Math & Learning", src:"GRASPhopper · 6:24"},
+    {id:"pCN-IjSo8j0", title:"Liquid Measurements For Kids | Cups, Pints, Quarts, & Gallons", cat:"Math & Learning", src:"Homeschool Pop · 8:15"},
+    {id:"ir0oMJZRMPM", title:"9 Hidden Animals in 9 Shapes! 🧩 Can You Find Them All? | Animal Shape Puzzle Learning for Kids! 🐄🐸", cat:"Math & Learning", src:"Preschool Genius - Educational Videos · 15:08"},
+    {id:"GrXmMe_dFXY", title:"What to Do if Your Ears are Blocked up? | What if You Never Remove Your Earwax?", cat:"Math & Learning", src:"Peekaboo Kidz · 6:19"},
+    {id:"8RPK5KwYhgA", title:"What if you didn’t brush your teeth for a year? - Justin Merritt", cat:"Math & Learning", src:"TED-Ed · 5:30"},
+    {id:"90gW4RQElBs", title:"New WORLD RECORD Paper Airplane!!! How to Make the BEST Paper Airplane that Flies the Longest!!!", cat:"Origami", src:"Foldable Flight · 14:07"},
+    {id:"Uwe7QnoJ0rA", title:"How to fold a Box that Snaps Open when you Gently Squeeze it!", cat:"Origami", src:"Jeremy Shafer Origami · 11:34"},
+    {id:"XCEs_9IPIGU", title:"【折り紙】ハロウィンポケット（かぼちゃ、おばけハウス、おばけ）", cat:"Origami", src:"kamikey origami · 5:44"},
+    {id:"Fb9QEZkZfJo", title:"Superwings | S10 | The Trevi Fountain Coin Mystery | Save the World | Ep.5", cat:"Stories", src:"Super Wings · 11:08"},
+    {id:"iToLwK7-8oI", title:"🐰 Peter Rabbit's WILDEST Garden Adventures! 🌿 | 20+ Minutes | Compilation | Cartoons for Kids", cat:"Stories", src:"Peter Rabbit · 22:58"},
+    {id:"jEIlrC5K9FM", title:"Simba and Nala's Surprising Reunion in The Lion King! 🦁", cat:"Stories", src:"Disney Kids · 3:38"},
+    {id:"YZi_Dq6_dkA", title:"Thanksgiving Yoga for Kids - Bongo the Bear | A Cosmic Kids Yoga Adventure!", cat:"Movement", src:"Cosmic Kids Yoga · 17:52"},
+    {id:"c_aAkE5yROU", title:"Saraswati Vandana-2026 I सरस्वती वन्दना I Basanta Panchami I Laxmi Prasad Bhetwal I Babina Bhattarai", cat:"Nepali", src:"Ribu Rhymes - Early Learning & Nepali · 7:19"},
+    {id:"pZh5BWCNmmE", title:"Uranus: The Weirdest Planet in the Solar System", cat:"Space", src:"Astrum · 39:56"},
+    {id:"znWFsB0f0EA", title:"Zero Gravity Is Weirder Than You Think (Bonus Episode)", cat:"Space", src:"Cleo Abram · 11:07"},
+    {id:"1i5Mm7fDKQU", title:"What is a Satellite?", cat:"Space", src:"Learn With NASA · 2:49"},
+    {id:"RY5caexgbK0", title:"Preparing Rosalind Franklin rover for a first drive on Mars", cat:"Space", src:"European Space Agency, ESA · 1:45"},
+    {id:"Cyl3X88KEgg", title:"Why Humanity Will Never Leave The Solar System", cat:"Space", src:"Kurzgesagt – In a Nutshell · 12:44"},
+    {id:"WH493V7om4o", title:"Candy Science Experiment!", cat:"Math & Learning", src:"Emily Calandrelli · 9:23"},
+    {id:"G2e4K-wD1KY", title:"What's inside Tower Bridge? (London, England)", cat:"Engineering", src:"Jared Owen · 15:07"},
+    {id:"z6q7du1q2U8", title:"The Fastest Car On The Planet - Is 400MPH Possible!?", cat:"Engineering", src:"Engineering Explained · 12:31"},
+    {id:"ohzbJht-o9o", title:"Immersed Tube Tunnels | Genius Engineering Under the Waves", cat:"Engineering", src:"Sabin Civil Engineering · 12:04"},
+    {id:"_R6E1_T16_g", title:"Making a Lightweight Earthquake-proof Lego Structure", cat:"Engineering", src:"Brick Experiment Channel · 6:56"},
+    {id:"QNnIcsgVwrM", title:"Animals and Wildlife of North America | Jack Hanna's Passport Full Episode", cat:"Earth", src:"Nat Geo Kids · 16:08"},
+    {id:"xKVr-k1C_RE", title:"Class 8 We Distribute Yet Things Multiply | Class 8 Maths Ganita Prakash Chapter 6", cat:"Math & Learning", src:"Learning Notebook · 41:59"},
+    {id:"qrI46Tcho14", title:"Show, Don't Tell in Personal Narrative Writing for Kids in Grades 3, 4, & 5", cat:"Math & Learning", src:"GRASPhopper · 5:18"},
+    {id:"PI9tlYxluX0", title:"Cactus Facts for Kids | Learn About Cacti", cat:"Earth", src:"Homeschool Pop · 5:22"},
+    {id:"GszyhOnYqno", title:"Learn ABC A to Z with Tangram Puzzles! 🧩 Can You Guess All 26 Alphabet Letters? | Brain Activity 🧠", cat:"Math & Learning", src:"Preschool Genius - Educational Videos · 13:47"},
+    {id:"7-SNaUdrXCY", title:"How Shots Work? | Science of Vaccination | Types and Uses", cat:"Math & Learning", src:"Peekaboo Kidz · 6:26"},
+    {id:"jG7ULeWUfDw", title:"Do we actually know how magnets work? - Rachel Yang", cat:"Math & Learning", src:"TED-Ed · 5:47"},
+    {id:"1xwthQIjEb8", title:"How to Make 3 EASY Paper Airplanes that Fly Far — Best Paper Planes — SU-27 Jet, Sniper, Pendekar", cat:"Origami", src:"Foldable Flight · 21:19"},
+    {id:"Fyu3Jk9oibI", title:"New Flapping Bird with Narrower Wings, Neck and Tail. Bigger Head!", cat:"Origami", src:"Jeremy Shafer Origami · 9:56"},
+    {id:"JkusMljVd04", title:"【折り紙】おばけリース", cat:"Origami", src:"kamikey origami · 7:04"},
+    {id:"19yek3uaLU4", title:"Superwings | Best | All for Our Family | Best Episode Collection", cat:"Stories", src:"Super Wings · 44:09"},
+    {id:"LDF48XBr2Bk", title:"Peter Rabbit's WILDEST Escapes! 🐰 | Raving Rabbit Rally! | Compilation | Cartoons for Kids", cat:"Stories", src:"Peter Rabbit · 17:42"},
+    {id:"tYOXlPbKrt8", title:"Woody Gets Fixed Up ❤️‍🩹🛠️ | Pixar's Toy Story 2", cat:"Stories", src:"Disney Kids · 2:14"},
+    {id:"OYKhjAtfsPM", title:"Balloon-Berries | Jaime's Yoga Adventures! | Kids Animated Yoga", cat:"Movement", src:"Cosmic Kids Yoga · 15:00"},
+    {id:"zuyf22OIQF0", title:"Siyo Khai Siyo? | सियो खोइ सियो", cat:"Nepali", src:"Ribu Rhymes - Early Learning & Nepali · 2:05"},
+    {id:"T9HLYPn59S4", title:"The Deepest We’ve Ever Seen Into Our Galaxy's Core", cat:"Space", src:"Astrum · 22:26"},
+    {id:"5zJbE7J3X8I", title:"Why Gravity Is A Lie, explained in Zero G", cat:"Space", src:"Cleo Abram · 22:25"},
+    {id:"KAbHQRiIct4", title:"STEMonstrations: Gyroscopic Stabilization", cat:"Space", src:"Learn With NASA · 6:51"},
+    {id:"yPUISYM0kag", title:"Hera arrival at Didymos binary asteroids: from 270 280 km to 52 km away", cat:"Space", src:"European Space Agency, ESA · 1:07"},
+    {id:"8qQW4LTWgtc", title:"Why Earth Sucks Compared to the Planet Hestia", cat:"Space", src:"Kurzgesagt – In a Nutshell · 14:52"},
+    {id:"j8szGhULX60", title:"Invisible ink science experiment", cat:"Math & Learning", src:"Emily Calandrelli · 7:17"},
+    {id:"csIry_3pbDU", title:"How does a Space Telescope work? (Hubble and Webb)", cat:"Space", src:"Jared Owen · 19:34"},
+    {id:"hZ83HJaCeOI", title:"The Most Powerful Porsche 911 Ever - New Turbo S Engine Deep Dive!", cat:"Engineering", src:"Engineering Explained · 23:09"},
+    {id:"Ns9vOYnK-70", title:"The GENIUS Engineering Behind Bailey Bridges!", cat:"Engineering", src:"Sabin Civil Engineering · 10:51"},
+    {id:"g52QzQCOGbI", title:"Testing Lego-compatible Universal Joints (max torque, max angle, etc)", cat:"Engineering", src:"Brick Experiment Channel · 4:50"},
+    {id:"AH7KGVjXOkE", title:"The Floor REALLY IS Lava! 🌋 Fun Volcano Facts", cat:"Earth", src:"Nat Geo Kids · 6:32"},
+    {id:"ymHQqjqEDNY", title:"What is a Rainbow", cat:"Earth", src:"Learning Notebook · 5:19"},
+    {id:"6KyUMmJrhUY", title:"How to Draft a Personal Narrative | First Draft Writing Lesson for Kids in 3rd, 4th, & 5th Grades", cat:"Math & Learning", src:"GRASPhopper · 3:41"},
+    {id:"rabAw64X89Y", title:"Hummingbirds Can Fly Backwards?!", cat:"Earth", src:"Homeschool Pop · 3:01"},
+    {id:"hsuOuLGLtBY", title:"Little Doctor Playtime Adventure 🩺 | Human Body Organs & Medical Kit Sticker Puzzle for Kids 🫀🧩", cat:"Math & Learning", src:"Preschool Genius - Educational Videos · 11:03"},
+    {id:"voPoWkJ2y3k", title:"Shooting Stars Explained | What Causes Leonid's Meteor Shower? | Comet 55P/Tempel-Tuttle | Dr Binocs", cat:"Space", src:"Peekaboo Kidz · 6:22"},
+    {id:"I8XaYkRW1tA", title:"Why do some people have a better sense of direction than others? - Oliver Baumann", cat:"Math & Learning", src:"TED-Ed · 5:53"},
+    {id:"0tR7dlqDu3E", title:"2026 WORLD RECORD Paper Airplane!!! How to Make the BEST Paper Airplane for Distance!", cat:"Origami", src:"Foldable Flight · 11:56"},
+    {id:"305_-uYHR5M", title:"How to Fold an Origami Box that Snaps Closed | Nakashima Lock", cat:"Origami", src:"Jeremy Shafer Origami · 14:07"},
+    {id:"5pJVV7n_y5Y", title:"カミキィ監修「ワンピースちゃんセット」で作るワンピースちゃん", cat:"Origami", src:"kamikey origami · 16:17"},
+    {id:"9Tb1J1plx1A", title:"Superwings | Best | Let's Get Creative! | Best Episode Collection", cat:"Stories", src:"Super Wings · 44:10"},
+    {id:"IKSuqjm5LXg", title:"🎃 Trick or Treat, Halloween Adventures 🍂 | Peter Rabbit | Cartoons for Kids", cat:"Stories", src:"Peter Rabbit · 20:01"},
+    {id:"_7mFrVgLUJU", title:"Topper | Lilo & Stitch: The Series S1 E21 | Full Episode", cat:"Stories", src:"Disney Kids · 22:44"},
+    {id:"wUcqBo4Tbks", title:"Magic Museum 🏛️ | Kids Yoga Adventure", cat:"Movement", src:"Cosmic Kids Yoga · 14:55"},
+    {id:"xQM0XGeNyE0", title:"Dashain Aayo Hai Sathiharu | दशैं आयो है साथीहरु l Kamala Siwakoti I Sagar Adhikari Sharad", cat:"Nepali", src:"Ribu Rhymes - Early Learning & Nepali · 4:06"},
+    /* Easy Origami top-up: its latest uploads are mostly paper weapons, so
+       these suitable older ones fill it to 10 like the other channels. */
+    {id:"nTFkn-80CLw", title:"How to Make an Origami Dragon — Very Easy", cat:"Origami", src:"Easy Origami · 8:51"},
+    {id:"By-SZF0EHjI", title:"Build a Paper Rocket That Really Flies!", cat:"Origami", src:"Easy Origami · 8:30"},
+    {id:"jF0jvF7flPU", title:"How to Fold a Classic Paper Airplane", cat:"Origami", src:"Easy Origami · 2:08"},
+    {id:"pKJIj80M-wc", title:"How to Make a Paper Yacht", cat:"Origami", src:"Easy Origami · 5:04"},
+    {id:"AZETofNid74", title:"Origami Sea Dragon", cat:"Origami", src:"Easy Origami · 6:04"}
+  ],
+  channels: [
+    {name:"Astrum", url:"https://www.youtube.com/channel/UC-9b7aDP6ZN0coj9-xFnrtw", note:"Approved in YouTube Kids", cat:"Space"},
+    {name:"Cleo Abram", url:"https://www.youtube.com/channel/UC415bOPUcGSamy543abLmRA", note:"Approved in YouTube Kids — selected videos", cat:"Space"},
+    {name:"Learn With NASA", url:"https://www.youtube.com/channel/UC9SM7V7J1pAhPabOUST01fw", note:"Approved in YouTube Kids", cat:"Space"},
+    {name:"European Space Agency, ESA", url:"https://www.youtube.com/channel/UCIBaDdAbGlFDeS33shmlD0A", note:"Approved in YouTube Kids", cat:"Space"},
+    {name:"Kurzgesagt – In a Nutshell", url:"https://www.youtube.com/channel/UCsXVk37bltHxD1rDPwtNM8Q", note:"Selected videos only", cat:"Space"},
+    {name:"Emily Calandrelli", url:"https://www.youtube.com/channel/UCj7mQxv2dAm6mhyx8-kb5Xw", note:"Selected videos only", cat:"Space"},
+    {name:"Jared Owen", url:"https://www.youtube.com/channel/UCbsfyGlrjrKQC0gbzK0-EiA", note:"Approved in YouTube Kids", cat:"Engineering"},
+    {name:"Engineering Explained", url:"https://www.youtube.com/channel/UClqhvGmHcvWL9w3R48t9QXQ", note:"Approved in YouTube Kids", cat:"Engineering"},
+    {name:"Sabin Civil Engineering", url:"https://www.youtube.com/channel/UCqZQJ4600a9wIfMPbYc60OQ", note:"Approved in YouTube Kids", cat:"Engineering"},
+    {name:"Brick Experiment Channel", url:"https://www.youtube.com/channel/UClsFdM0HzTdF1JYoraQ0aUw", note:"Selected videos only", cat:"Engineering"},
+    {name:"Nat Geo Kids", url:"https://www.youtube.com/channel/UCXVCgDuD_QCkI7gTKU7-tpg", note:"Approved in YouTube Kids", cat:"Earth"},
+    {name:"Learning Notebook", url:"https://www.youtube.com/channel/UCVaOeic8iI0Tn0hOGTEWv7w", note:"Approved in YouTube Kids", cat:"Math & Learning"},
+    {name:"GRASPhopper", url:"https://www.youtube.com/channel/UCUakm-_laLcee29zg8j6p4Q", note:"Approved in YouTube Kids", cat:"Math & Learning"},
+    {name:"Homeschool Pop", url:"https://www.youtube.com/channel/UCfPyVJEBD7Di1YYjTdS2v8g", note:"Approved in YouTube Kids", cat:"Math & Learning"},
+    {name:"Preschool Genius - Educational Videos", url:"https://www.youtube.com/channel/UClqyG0R--AbtjnELW1oBz4A", note:"Approved in YouTube Kids", cat:"Math & Learning"},
+    {name:"Peekaboo Kidz", url:"https://www.youtube.com/channel/UCxlJ45KjG4XVcQ_hd8j227A", note:"Approved in YouTube Kids", cat:"Math & Learning"},
+    {name:"TED-Ed", url:"https://www.youtube.com/channel/UCsooa4yRKGN_zEE8iknghZA", note:"Selected videos only", cat:"Math & Learning"},
+    {name:"Foldable Flight", url:"https://www.youtube.com/channel/UC71_mrmoliZQgd0rfhShGfg", note:"Approved in YouTube Kids", cat:"Origami"},
+    {name:"Jeremy Shafer Origami", url:"https://www.youtube.com/channel/UC2OQxWDDE71D6AKrNa7XygQ", note:"Approved earlier", cat:"Origami"},
+    {name:"kamikey origami", url:"https://www.youtube.com/channel/UCu1u0lXr88VIHpdwPn3JCNg", note:"Approved earlier", cat:"Origami"},
+    {name:"Easy Origami", url:"https://www.youtube.com/channel/UCcE5zSk3OxOlR5GM_2zb60w", note:"Batman Batarang video blocks embedding — watch that one in YouTube Kids", cat:"Origami"},
+    {name:"Super Wings", url:"https://www.youtube.com/channel/UCLvjR-bH8y_XUqjavoPGgYw", note:"Approved in YouTube Kids", cat:"Stories"},
+    {name:"Peter Rabbit", url:"https://www.youtube.com/channel/UCngkVoq8aayyK6qX9JJitRg", note:"Approved in YouTube Kids", cat:"Stories"},
+    {name:"Rebu Kids", url:"", note:"Approved earlier — exact channel not found on 20 Dec 2026, so no videos added yet. Send Muse the channel link to fill it.", cat:"Stories"},
+    {name:"Disney Kids", url:"https://www.youtube.com/channel/UC7Gf2tZ8coTX2ckTPgn62iQ", note:"Selected videos only", cat:"Stories"},
+    {name:"Cosmic Kids Yoga", url:"https://www.youtube.com/channel/UC5uIZ2KOZZeQDQo_Gsi_qbQ", note:"Approved in YouTube Kids", cat:"Movement"},
+    {name:"Ribu Rhymes - Early Learning & Nepali", url:"https://www.youtube.com/channel/UCb_6Xhaj2dxZgVGgP-gaQ9w", note:"Approved in YouTube Kids", cat:"Nepali"}
+  ]
+};
+/* ======================= end editable data block ======================= */
+
+function clone(o){return JSON.parse(JSON.stringify(o));}
+var config=clone(DEFAULT_CONFIG);
+var activeCat="All";
+/* 20-20 eye rest: 30-second lock after every 20 minutes of active
+   watching (video actually playing). Total watching time is set by
+   Family Link, not by this page. */
+var EYE_EVERY_MS=20*60*1000,EYE_BREAK_MS=30*1000;
+var eyeAccumMs=0,lastTickAt=Date.now();
+var eyeBreakActive=false,eyeBreakEndsAt=null;
+var breakWasPlaying=false,breakVideoTime=0,wasFullscreenBeforeBreak=false,resumeFullscreen=false;
+var lastVideoTime=0,lastPlayerState=null,videoPlayIntent=false;
+var pendingSeekTime=null,pendingSeekToken=0,resumeCheckTimer=null;
+var savedWindowScroll=0,savedPlayerScroll=0,restoringState=false,lastSaveAt=0,saveTimer=null;
+var STORAGE_KEY="urbar-video-box-eye-v2";
+var OLD_STORAGE_KEY="urbar-video-box-session-v1";
+var currentVideo=null;
+var currentView="home",searchQuery="";
+var currentChannel=null,channelReturnView="subs",channelFromWatch=false;
+var liked={},disliked={},savedVids={},subscribed={},watchHistory=[];
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function catNames(){return config.categories.map(function(c){return c.name;});}
+
+/* ---------- rendering ---------- */
+function renderTexts(){
+  $("appTitle").textContent=config.texts.appTitle;
+  $("appSubtitle").textContent=config.texts.subtitle;
+  $("eyeTitle").textContent=config.texts.eyeTitle;
+  $("eyeText").textContent=config.texts.eyeText;
+  document.title=config.texts.appTitle;
+  updateEyeMeta();
+}
+function channelOf(v){return String(v.src||"").split(" · ")[0]||v.cat;}
+/* Channel names on videos do not always match the approved-channel list
+   exactly ("ESA" vs "European Space Agency, ESA", "Kurzgesagt" vs
+   "Kurzgesagt \u2013 In a Nutshell"), so match on a normalised name,
+   known aliases, and a whole-word prefix either way. */
+function normChan(name){
+  return String(name||"").toLowerCase().replace(/[\u2013\u2014\-,.'’]/g," ")
+    .replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+}
+var CHAN_ALIASES=[["esa","european space agency esa"],
+  ["kurzgesagt","kurzgesagt in a nutshell"]];
+function sameChannel(a,b){
+  var na=normChan(a),nb=normChan(b);
+  if(!na||!nb)return false;
+  if(na===nb)return true;
+  if(na.indexOf(nb+" ")===0||nb.indexOf(na+" ")===0)return true;
+  for(var i=0;i<CHAN_ALIASES.length;i++){
+    var g=CHAN_ALIASES[i];
+    if(g.indexOf(na)>=0&&g.indexOf(nb)>=0)return true;
+  }
+  return false;
+}
+function channelEntry(name){
+  for(var i=0;i<config.channels.length;i++)
+    if(sameChannel(config.channels[i].name,name))return config.channels[i];
+  return null;
+}
+function canonicalChannel(name){
+  var entry=channelEntry(name);
+  return entry?entry.name:String(name||"");
+}
+function videosForChannel(name){
+  return config.videos.filter(function(v){return sameChannel(channelOf(v),name);});
+}
+function durationOf(v){var m=String(v.src||"").match(/·\s*([0-9]+:[0-9]{2})$/);return m?m[1]:"";}
+function durationSecs(v){var d=durationOf(v);if(!d)return 9999;var a=d.split(":");return (+a[0])*60+(+a[1]);}
+var AV_COLORS=["#7b1fa2","#0d9b6c","#c2188f","#0e86c8","#e06a00","#d6455b","#2e8b2e","#5b4bdb","#8a5a00","#00838f"];
+function avatarColor(name){var h=0;for(var i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))>>>0;return AV_COLORS[h%AV_COLORS.length];}
+function avatarHTML(name,extra){
+  return '<span class="chanAvatar" '+(extra||"")+' style="background:'+avatarColor(name)+'">'+
+    esc((name||"?").trim().charAt(0).toUpperCase()||"?")+'</span>';
+}
+function renderChips(){
+  var html='<button type="button" class="chip" data-cat="All" aria-pressed="'+(activeCat==="All")+'">'+
+    '<span class="chipName">All</span></button>';
+  config.categories.forEach(function(c){
+    html+='<button type="button" class="chip" data-cat="'+esc(c.name)+'" aria-pressed="'+(activeCat===c.name)+'">'+
+      '<span class="chipName">'+esc(c.name)+'</span></button>';
+  });
+  $("chips").innerHTML=html;
+  Array.prototype.forEach.call($("chips").querySelectorAll(".chip"),function(b){
+    b.addEventListener("click",function(){activeCat=b.getAttribute("data-cat");renderChips();renderGrid();saveStateSoon();});
+  });
+}
+function hashOf(str){var h=0;for(var i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;return h;}
+function viewsOf(v){var n=12000+(hashOf(v.id)%4800000);
+  return n>=1000000?((n/1000000).toFixed(1).replace(".0","")+"M views"):
+    (Math.round(n/1000)+"K views");}
+function ageOf(v){var d=3+(hashOf(v.id+"a")%700);
+  if(d<30)return d+" days ago";
+  if(d<340){var m=Math.round(d/30);return m+(m===1?" month ago":" months ago");}
+  var y=Math.round(d/36.5)/10;return y+(y===1?" year ago":" years ago");}
+function subsOf(chan){var n=40000+(hashOf(chan)%9000000);
+  return n>=1000000?((n/1000000).toFixed(1).replace(".0","")+"M subscribers"):
+    (Math.round(n/1000)+"K subscribers");}
+function cardHTML(v){
+  var chan=channelOf(v),dur=durationOf(v);
+  return '<div class="card" data-id="'+esc(v.id)+'">'+
+    '<button type="button" class="thumbBtn" data-open-video aria-label="Watch: '+esc(v.title)+'">'+
+    '<span class="thumb"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg" alt="" loading="lazy">'+
+    (dur?'<span class="durBadge">'+esc(dur)+'</span>':"")+'</span></button>'+
+    '<span class="cardBody">'+
+    '<button type="button" class="chanAvatarBtn" data-channel="'+esc(chan)+'" aria-label="Open channel: '+esc(chan)+'">'+
+    avatarHTML(chan)+'</button>'+
+    '<span class="cardText">'+
+    '<button type="button" class="cardTitle cardTitleBtn" data-open-video>'+esc(v.title)+'</button>'+
+    '<button type="button" class="chanNameBtn" data-channel="'+esc(chan)+'" aria-label="Open channel: '+esc(chan)+'">'+
+    esc(chan)+'</button>'+
+    '<span class="cardMeta">'+esc(viewsOf(v))+' · '+esc(ageOf(v))+'</span></span></span></div>';
+}
+function bindCards(container,fromWatch){
+  Array.prototype.forEach.call(container.querySelectorAll(".card"),function(card){
+    function play(){
+      var v=config.videos.filter(function(x){return x.id===card.getAttribute("data-id");})[0];
+      if(v)openPlayer(v);
+    }
+    card.addEventListener("click",play);
+    Array.prototype.forEach.call(card.querySelectorAll("[data-open-video]"),function(b){
+      b.addEventListener("click",function(e){e.stopPropagation();play();});
+    });
+    Array.prototype.forEach.call(card.querySelectorAll("[data-channel]"),function(b){
+      b.addEventListener("click",function(e){
+        e.stopPropagation();
+        openChannel(b.getAttribute("data-channel"),{fromWatch:!!fromWatch});
+      });
+    });
+  });
+}
+function emptyHTML(title,text){
+  return '<div class="empty" style="grid-column:1/-1"><h2>'+esc(title)+'</h2><p>'+esc(text)+'</p></div>';
+}
+function renderChannelPage(){
+  var name=canonicalChannel(currentChannel||"");
+  var entry=channelEntry(name);
+  var vids=videosForChannel(name);
+  var cat=entry?entry.cat:(vids[0]?vids[0].cat:"");
+  var on=!!subscribed[name];
+  var handle="@"+name.replace(/[^A-Za-z0-9]+/g,"");
+  var banner=vids.length?
+    '<img src="https://i.ytimg.com/vi/'+esc(vids[0].id)+'/hqdefault.jpg" alt="">':
+    '<span class="chanBannerLetter" aria-hidden="true">'+
+      esc((name.trim().charAt(0)||"?").toUpperCase())+'</span>';
+  var page=$("channelPage");
+  page.hidden=false;
+  page.innerHTML=
+    '<button type="button" class="chanBackBtn" id="chanBackBtn">'+
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z"/></svg>'+
+    'Back</button>'+
+    '<div class="chanBanner" style="background:linear-gradient(120deg,'+avatarColor(name)+',#141b3d)">'+
+    banner+'</div>'+
+    '<div class="chanHead">'+avatarHTML(name)+
+    '<div class="chanHeadText"><h2 id="chanPageTitle" tabindex="-1">'+esc(name)+'</h2>'+
+    '<div class="chanHeadMeta"><b>'+esc(handle)+'</b> · '+esc(subsOf(name))+' · '+
+    vids.length+(vids.length===1?" video":" videos")+(cat?" · "+esc(cat):"")+'</div>'+
+    '<div style="margin-top:14px"><button type="button" class="subBtn'+(on?" on":"")+
+    '" data-chan="'+esc(name)+'">'+(on?"Subscribed":"Subscribe")+'</button></div>'+
+    '</div></div>'+
+    '<div class="chanTabs"><span class="chanTab">Videos</span></div>';
+  $("chanBackBtn").addEventListener("click",goBackFromChannel);
+  bindSubButtons(page);
+  return vids;
+}
+function openChannel(name,opts){
+  if(!name||eyeBreakActive)return;
+  opts=opts||{};
+  if(currentView!=="channel")channelReturnView=currentView;
+  channelFromWatch=!!opts.fromWatch;
+  currentChannel=canonicalChannel(name);
+  if(opts.fromWatch)minimizePlayer();
+  currentView="channel";
+  Array.prototype.forEach.call(document.querySelectorAll(".sideBtn"),function(b){
+    b.setAttribute("aria-pressed","false");
+  });
+  $("avatarMenu").hidden=true;
+  window.scrollTo(0,0);
+  renderGrid();
+  var title=$("chanPageTitle");
+  if(title&&title.focus){try{title.focus({preventScroll:true});}catch(e){}}
+  saveStateSoon();
+}
+function goBackFromChannel(){
+  if(channelFromWatch&&currentVideo){
+    /* Back to the video, exactly where it was: the mini player kept it. */
+    channelFromWatch=false;
+    $("playerOverlay").classList.remove("mini");
+    $("playerBox").scrollTop=0;
+    saveStateSoon();
+    return;
+  }
+  channelFromWatch=false;
+  setView(channelReturnView||"subs");
+}
+function renderGrid(){
+  var grid=$("grid"),heading=$("viewHeading");
+  grid.className="grid";
+  $("chips").style.display=(currentView==="home"||currentView==="shorts")?"":"none";
+  if(currentView!=="channel")$("channelPage").hidden=true;
+  if(currentView==="channel"){
+    heading.hidden=true;
+    var vids=renderChannelPage();
+    grid.innerHTML=vids.length?vids.map(cardHTML).join(""):
+      '<div class="empty" style="grid-column:1/-1"><div class="chanEmptyArt" aria-hidden="true">🎬</div>'+
+      '<h2>Videos coming soon</h2><p>No videos from '+esc(canonicalChannel(currentChannel||""))+
+      ' yet. Papa will add some soon!</p>'+
+      '<div style="margin-top:18px"><button type="button" class="subBtn" id="chanBrowseBtn">Browse videos</button></div></div>';
+    bindCards(grid);
+    var browse=$("chanBrowseBtn");
+    if(browse)browse.addEventListener("click",function(){setView("home");});
+    return;
+  }
+  if(currentView==="subs"){
+    heading.hidden=false;heading.textContent="Subscriptions";
+    grid.className="grid chanGrid";
+    grid.innerHTML=config.channels.map(function(c){
+      var on=!!subscribed[c.name];
+      var nv=videosForChannel(c.name).length;
+      return '<div class="chanCard" data-channel-card="'+esc(c.name)+'">'+
+        '<button type="button" class="chanOpen" data-channel="'+esc(c.name)+'" aria-label="Open channel: '+esc(c.name)+'">'+
+        avatarHTML(c.name)+'<span class="chanCardName">'+esc(c.name)+'</span>'+
+        '<span class="chanCardMeta">'+esc(c.cat)+' · '+nv+(nv===1?" video":" videos")+'</span></button>'+
+        '<button type="button" class="subBtn'+(on?" on":"")+'" data-chan="'+esc(c.name)+'">'+
+        (on?"Subscribed":"Subscribe")+'</button></div>';
+    }).join("")||emptyHTML("No channels yet","Ask Papa to add some.");
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-channel-card]"),function(card){
+      card.addEventListener("click",function(){
+        openChannel(card.getAttribute("data-channel-card"));
+      });
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll(".chanOpen"),function(b){
+      b.addEventListener("click",function(e){
+        e.stopPropagation();openChannel(b.getAttribute("data-channel"));
+      });
+    });
+    bindSubButtons(grid);return;
+  }
+  if(currentView==="library"){
+    heading.hidden=false;heading.textContent="Library";
+    var hist=watchHistory.map(function(id){
+      return config.videos.filter(function(v){return v.id===id;})[0];}).filter(Boolean);
+    var favs=config.videos.filter(function(v){return savedVids[v.id];});
+    var html='<div class="libHead">History</div>';
+    html+=hist.length?hist.map(cardHTML).join(""):
+      emptyHTML("Nothing watched yet","Videos you watch will appear here.");
+    html+='<div class="libHead">Saved videos</div>';
+    html+=favs.length?favs.map(cardHTML).join(""):
+      emptyHTML("No saved videos","Tap Save under a video to keep it here.");
+    grid.innerHTML=html;bindCards(grid);return;
+  }
+  var list=config.videos.filter(function(v){return activeCat==="All"||v.cat===activeCat;});
+  if(currentView==="shorts"){
+    heading.hidden=false;heading.textContent="Shorts";
+    grid.className="grid shortsGrid";
+    list=list.filter(function(v){return durationSecs(v)<=95;});
+    grid.innerHTML=list.length?list.map(cardHTML).join(""):
+      emptyHTML("No Shorts here","Try another category above.");
+    bindCards(grid);return;
+  }
+  heading.hidden=true;
+  if(searchQuery){ list=vbSearch(searchQuery);
+    heading.hidden=false; heading.textContent="तिमीलाई मन पर्न सक्ने ⭐"; }
+  grid.innerHTML=list.length?list.map(cardHTML).join(""):
+    emptyHTML("Coming soon!","No videos here yet. Ask Papa to add some.");
+  bindCards(grid);
+}
+function bindSubButtons(container){
+  Array.prototype.forEach.call(container.querySelectorAll(".subBtn[data-chan]"),function(b){
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
+      var name=canonicalChannel(b.getAttribute("data-chan"));
+      subscribed[name]=!subscribed[name];
+      b.className="subBtn"+(subscribed[name]?" on":"");
+      b.textContent=subscribed[name]?"Subscribed":"Subscribe";
+      toast(subscribed[name]?("Subscribed to "+name):("Unsubscribed from "+name));
+      syncWatchButtons();
+    });
+  });
+}
+function toast(text){
+  var t=$("toast");t.textContent=text;t.hidden=false;
+  clearTimeout(toast._h);toast._h=setTimeout(function(){t.hidden=true;},2600);
+}
+function setView(view){
+  currentView=view;
+  if(view!=="channel"){currentChannel=null;channelFromWatch=false;}
+  Array.prototype.forEach.call(document.querySelectorAll(".sideBtn"),function(b){
+    b.setAttribute("aria-pressed",String(b.getAttribute("data-view")===view));
+  });
+  window.scrollTo(0,0);renderGrid();saveStateSoon();
+}
+/* Logo tap = Home, like real YouTube: close the watch page (incl. mini
+   player), clear search + category back to All, scroll to top.
+   The eye-break countdown is untouched. */
+function goHome(){
+  if(eyeBreakActive)return;
+  if(currentVideo||!$("playerOverlay").hidden)closePlayer();
+  searchQuery="";
+  $("searchInput").value="";
+  $("searchBox").classList.remove("open");
+  activeCat="All";
+  currentChannel=null;channelFromWatch=false;
+  renderChips();
+  $("avatarMenu").hidden=true;
+  setView("home");
+  window.scrollTo(0,0);
+}
+
+/* ---------- player ---------- */
+function syncWatchButtons(){
+  if(!currentVideo)return;
+  var chan=canonicalChannel(channelOf(currentVideo));
+  $("likeBtn").className="actBtn"+(liked[currentVideo.id]?" on":"");
+  $("dislikeBtn").className="actBtn"+(disliked[currentVideo.id]?" on":"");
+  $("saveBtn").className="actBtn"+(savedVids[currentVideo.id]?" on":"");
+  $("saveLabel").textContent=savedVids[currentVideo.id]?"Saved":"Save";
+  var sb=$("watchSubBtn"),on=!!subscribed[chan];
+  sb.className="subBtn"+(on?" on":"");sb.textContent=on?"Subscribed":"Subscribe";
+}
+function openPlayer(v,opts){
+  opts=opts||{};
+  var startTime=Math.max(0,Number(opts.startTime)||0);
+  var autoplay=opts.autoplay!==false;
+  currentVideo=v;
+  lastVideoTime=startTime;
+  lastPlayerState=autoplay?null:2;
+  videoPlayIntent=autoplay?true:!!opts.playIntent;
+  hideResumeBtn();
+  if(resumeCheckTimer){clearTimeout(resumeCheckTimer);resumeCheckTimer=null;}
+  watchHistory=[v.id].concat(watchHistory.filter(function(id){return id!==v.id;}));
+  var chan=channelOf(v),dur=durationOf(v);
+  $("playerTitle").textContent=v.title;
+  $("miniTitle").textContent=v.title;
+  $("watchChannel").textContent=chan;
+  $("watchAvatarBtn").setAttribute("aria-label","Open channel: "+chan);
+  $("watchChannelBtn").setAttribute("aria-label","Open channel: "+chan);
+  var av=$("watchAvatar");
+  av.textContent=(chan.trim().charAt(0)||"?").toUpperCase();
+  av.style.background=avatarColor(chan);
+  $("watchSubs").textContent=subsOf(chan);
+  $("likeCount").textContent=(3+(hashOf(v.id+"l")%180))+"K";
+  $("commentsHead").textContent="Comments "+(40+(hashOf(v.id+"c")%900));
+  $("descBox").textContent=viewsOf(v)+"  "+ageOf(v)+"  #"+v.cat.replace(/[^A-Za-z]/g,"")+
+    "\n"+v.title+" — from "+chan+". Watch, learn, and tell us one new thing!";
+  syncWatchButtons();
+  var up=config.videos.filter(function(x){return x.id!==v.id;})
+    .sort(function(a,b){
+      var sa=(sameChannel(channelOf(a),chan)?2:0)+(a.cat===v.cat?1:0);
+      var sb=(sameChannel(channelOf(b),chan)?2:0)+(b.cat===v.cat?1:0);
+      return sb-sa;
+    }).slice(0,18);
+  $("upNextGrid").innerHTML=up.map(cardHTML).join("");
+  bindCards($("upNextGrid"),true);
+  var src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(v.id)+
+    "?autoplay="+(autoplay?1:0)+"&controls=1&fs=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&iv_load_policy=3"+
+    (startTime>1?"&start="+Math.floor(startTime):"");
+  $("frameWrap").innerHTML='<iframe id="ytFrame" src="'+src+'" title="'+esc(v.title)+'" '+
+    'allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen '+
+    'referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  pendingSeekTime=startTime>0.25?startTime:null;
+  var seekToken=++pendingSeekToken;
+  var frame=$("ytFrame");
+  if(frame)frame.addEventListener("load",function(){
+    try{frame.contentWindow.postMessage(JSON.stringify({event:"listening",id:"urbar"}),"*");}catch(e){}
+    applyPendingSeek(seekToken,autoplay);
+  });
+  if(pendingSeekTime!=null){
+    setTimeout(function(){applyPendingSeek(seekToken,autoplay);},700);
+    setTimeout(function(){applyPendingSeek(seekToken,autoplay);},1600);
+    setTimeout(function(){if(seekToken===pendingSeekToken)pendingSeekTime=null;},2600);
+  }
+  if(opts.mini)$("playerOverlay").classList.add("mini");
+  else $("playerOverlay").classList.remove("mini");
+  $("playerOverlay").hidden=false;
+  $("playerBox").scrollTop=Math.max(0,Number(opts.playerScroll)||0);
+  if(!opts.mini&&!eyeBreakActive)$("backBtn").focus();
+  saveStateSoon();
+}
+function applyPendingSeek(token,autoplay){
+  if(token!==pendingSeekToken||pendingSeekTime==null||!currentVideo)return;
+  ytCommand("seekTo",[pendingSeekTime,true]);
+  /* Play only if this open was autoplay, or a break that was holding the
+     restored video has already finished and resumed it. While the
+     tap-to-resume pill is showing, stay paused at the exact spot. */
+  var shouldPlay=!eyeBreakActive&&
+    (autoplay||(videoPlayIntent&&$("resumeBtn").hidden));
+  if(shouldPlay)ytCommand("playVideo");
+  else ytCommand("pauseVideo");
+}
+function ytCommand(func,args){
+  var f=$("ytFrame");
+  if(f&&f.contentWindow){try{f.contentWindow.postMessage(JSON.stringify(
+    {event:"command",func:func,args:args===undefined?"":args}),"*");}catch(e){}}
+}
+function closePlayer(){
+  pendingSeekTime=null;pendingSeekToken++;
+  if(resumeCheckTimer){clearTimeout(resumeCheckTimer);resumeCheckTimer=null;}
+  hideResumeBtn();
+  videoPlayIntent=false;lastPlayerState=null;lastVideoTime=0;
+  $("frameWrap").innerHTML="";$("playerOverlay").hidden=true;
+  $("playerOverlay").classList.remove("mini");currentVideo=null;
+  safeExitFullscreen();
+  saveStateSoon();
+}
+function minimizePlayer(){
+  if(!currentVideo){closePlayer();return;}
+  $("playerOverlay").classList.add("mini");
+  if(currentView==="library")renderGrid();
+  saveStateSoon();
+}
+$("backBtn").addEventListener("click",minimizePlayer);
+$("closePlayerBtn").addEventListener("click",closePlayer);
+$("miniCloseBtn").addEventListener("click",closePlayer);
+$("miniExpandBtn").addEventListener("click",function(){
+  $("playerOverlay").classList.remove("mini");$("playerBox").scrollTop=0;saveStateSoon();
+});
+$("fsBtn").addEventListener("click",function(){
+  if(document.fullscreenElement===$("frameWrap"))safeExitFullscreen(true);
+  else if($("frameWrap").requestFullscreen){
+    var fp=$("frameWrap").requestFullscreen();
+    if(fp&&fp.catch)fp.catch(function(){});
+  }
+});
+$("likeBtn").addEventListener("click",function(){
+  if(!currentVideo)return;
+  liked[currentVideo.id]=!liked[currentVideo.id];
+  if(liked[currentVideo.id])disliked[currentVideo.id]=false;
+  syncWatchButtons();
+});
+$("dislikeBtn").addEventListener("click",function(){
+  if(!currentVideo)return;
+  disliked[currentVideo.id]=!disliked[currentVideo.id];
+  if(disliked[currentVideo.id])liked[currentVideo.id]=false;
+  syncWatchButtons();
+});
+$("saveBtn").addEventListener("click",function(){
+  if(!currentVideo)return;
+  savedVids[currentVideo.id]=!savedVids[currentVideo.id];
+  toast(savedVids[currentVideo.id]?"Saved to Library":"Removed from Library");
+  syncWatchButtons();
+});
+$("shareBtn").addEventListener("click",function(){
+  toast("Sharing is off — show Papa instead!");
+});
+$("watchSubBtn").addEventListener("click",function(){
+  if(!currentVideo)return;
+  var chan=canonicalChannel(channelOf(currentVideo));
+  subscribed[chan]=!subscribed[chan];
+  toast(subscribed[chan]?("Subscribed to "+chan):("Unsubscribed from "+chan));
+  syncWatchButtons();
+  if(currentView==="channel")renderGrid();
+});
+function openWatchChannel(){
+  if(!currentVideo)return;
+  openChannel(channelOf(currentVideo),{fromWatch:true});
+}
+$("watchAvatarBtn").addEventListener("click",openWatchChannel);
+$("watchChannelBtn").addEventListener("click",openWatchChannel);
+window.addEventListener("message",function(e){
+  if(!currentVideo||$("playerOverlay").hidden)return;
+  if(e.origin&&!/^https:\/\/(www\.)?youtube(-nocookie)?\.com$/.test(e.origin))return;
+  var data=e.data;
+  try{if(typeof data==="string")data=JSON.parse(data);}catch(err){return;}
+  if(!data)return;
+  if(data.event==="onStateChange"){
+    var state=Number(data.info);
+    if(isFinite(state)){
+      lastPlayerState=state;
+      if(state===1){videoPlayIntent=true;pendingSeekTime=null;hideResumeBtn();}
+      else if(state===2){
+        if(!eyeBreakActive&&pendingSeekTime==null&&$("resumeBtn").hidden)videoPlayIntent=false;
+      }else if(state===0){
+        videoPlayIntent=false;
+        if(!eyeBreakActive){
+          if(VB_SETTINGS.autoplayNext && currentVideo){
+            var nxt=config.videos.filter(function(v){return v.id!==currentVideo.id;});
+            if(nxt.length){ openPlayer(nxt[Math.floor(Math.random()*Math.min(18,nxt.length))]); }
+            else closePlayer();
+          } else closePlayer();
+        }
+      }
+      saveStateSoon();
+    }
+    return;
+  }
+  if((data.event==="infoDelivery"||data.event==="initialDelivery")&&data.info&&typeof data.info==="object"){
+    var info=data.info;
+    if(isFinite(info.currentTime)){
+      lastVideoTime=Math.max(0,Number(info.currentTime));
+      if(eyeBreakActive)breakVideoTime=lastVideoTime;
+    }
+    if(isFinite(info.playerState)){
+      lastPlayerState=Number(info.playerState);
+      if(lastPlayerState===1){videoPlayIntent=true;pendingSeekTime=null;hideResumeBtn();}
+      else if(lastPlayerState===2&&!eyeBreakActive&&pendingSeekTime==null&&$("resumeBtn").hidden)
+        videoPlayIntent=false;
+    }
+    saveStateSoon();
+  }
+});
+/* header / sidebar wiring */
+Array.prototype.forEach.call(document.querySelectorAll(".sideBtn"),function(b){
+  b.addEventListener("click",function(){setView(b.getAttribute("data-view"));});
+});
+$("menuBtn").addEventListener("click",function(){document.body.classList.toggle("noSidebar");});
+$("homeLogoBtn").addEventListener("click",goHome);
+$("watchLogoBtn").addEventListener("click",goHome);
+$("searchInput").addEventListener("input",function(){
+  searchQuery=$("searchInput").value.trim();
+  if(currentView!=="home")setView("home");else renderGrid();
+  saveStateSoon();
+});
+$("searchGo").addEventListener("click",function(){
+  var box=$("searchBox");
+  if(window.innerWidth<=760&&!box.classList.contains("open")){
+    box.classList.add("open");$("searchInput").focus();return;
+  }
+  searchQuery=$("searchInput").value.trim();
+  box.classList.remove("open");setView("home");
+});
+$("avatarBtn").addEventListener("click",function(){
+  $("avatarMenu").hidden=!$("avatarMenu").hidden;
+});
+document.addEventListener("click",function(e){
+  if(!$("avatarMenu").hidden&&!e.target.closest(".avatarWrap"))$("avatarMenu").hidden=true;
+});
+$("themeToggle").addEventListener("click",function(){
+  var dark=document.body.classList.toggle("dark");
+  $("themeToggle").textContent="Appearance: "+(dark?"Dark":"Light");
+});
+$("menuLibraryBtn").addEventListener("click",function(){
+  $("avatarMenu").hidden=true;setView("library");
+});
+
+/* ---------- 20-20 eye breaks ---------- */
+function updateEyeMeta(){
+  var meta=$("eyeMeta");
+  if(meta)meta.textContent="Every "+(EYE_EVERY_MS/60000)+" minutes · "+(EYE_BREAK_MS/1000)+"-second eye rest";
+}
+function hideResumeBtn(){
+  var btn=$("resumeBtn");
+  if(btn)btn.hidden=true;
+}
+function showResumeBtn(){
+  if(!currentVideo||eyeBreakActive)return;
+  $("resumeBtn").hidden=false;
+}
+function safeExitFullscreen(force){
+  /* Default: only leave video (frame) fullscreen. App fullscreen on the
+     whole page stays on, so closing a video or an eye break does not
+     bring the share wrapper / browser bars back. */
+  if(!document.fullscreenElement||!document.exitFullscreen)return;
+  if(!force&&document.fullscreenElement===document.documentElement)return;
+  var p=document.exitFullscreen();
+  if(p&&p.catch)p.catch(function(){});
+}
+/* App fullscreen hides everything outside the page (the Muse share
+   wrapper with Log in / Sign up, and Chrome's bars). It can only start
+   from a tap, and the browser may refuse — then the page just carries
+   on as before. */
+function enterAppFullscreen(){
+  if(document.fullscreenElement)return;
+  var el=document.documentElement;
+  if(!el||!el.requestFullscreen)return;
+  var plain=function(){
+    try{
+      var q=el.requestFullscreen();
+      if(q&&q.catch)q.catch(function(){});
+    }catch(e){}
+  };
+  try{
+    var p=el.requestFullscreen({navigationUI:"hide"});
+    if(p&&p.catch)p.catch(plain);
+  }catch(e){plain();}
+}
+var fsIdleTimer=null;
+function fsControlsBusy(){
+  return !$("eyeOverlay").hidden||!$("avatarMenu").hidden;
+}
+function pokeFsControls(){
+  document.body.classList.remove("fsIdle");
+  if(fsIdleTimer){clearTimeout(fsIdleTimer);fsIdleTimer=null;}
+  if(!document.body.classList.contains("appFs"))return;
+  fsIdleTimer=setTimeout(function(){
+    fsIdleTimer=null;
+    if(document.body.classList.contains("appFs")&&!fsControlsBusy())
+      document.body.classList.add("fsIdle");
+    else pokeFsControls();
+  },3000);
+}
+document.addEventListener("fullscreenchange",function(){
+  var appFs=document.fullscreenElement===document.documentElement;
+  document.body.classList.toggle("appFs",appFs);
+  var btn=$("appFsBtn");
+  btn.setAttribute("aria-label",appFs?"Exit full screen":"Full screen");
+  btn.title=appFs?"Exit full screen":"Full screen";
+  if(appFs)pokeFsControls();
+  else{
+    document.body.classList.remove("fsIdle");
+    if(fsIdleTimer){clearTimeout(fsIdleTimer);fsIdleTimer=null;}
+  }
+});
+["pointermove","touchstart","keydown"].forEach(function(ev){
+  document.addEventListener(ev,function(){
+    if(document.body.classList.contains("appFs"))pokeFsControls();
+  },{passive:true});
+});
+$("appFsBtn").addEventListener("click",function(){
+  if(document.fullscreenElement===document.documentElement)safeExitFullscreen(true);
+  else enterAppFullscreen();
+});
+function tryRestoreFullscreen(){
+  if(!resumeFullscreen)return;
+  var el=$("frameWrap");
+  if(el&&el.requestFullscreen){
+    try{
+      var p=el.requestFullscreen();
+      if(p&&p.catch)p.catch(function(){});
+    }catch(e){}
+  }
+}
+
+/* Persist only the eye-break state, so a reload cannot reset the
+   20-minute count, skip a break, or lose the paused video position.
+   Opening the page always lands on Home (no start gate); the only
+   exception is a break still running, which restores its paused
+   video behind the break so it resumes at the same spot. */
+function saveState(force){
+  if(restoringState)return;
+  var now=Date.now();
+  if(!force&&now-lastSaveAt<800){
+    if(!saveTimer)saveTimer=setTimeout(function(){saveTimer=null;saveState(true);},850);
+    return;
+  }
+  lastSaveAt=now;
+  if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({
+      v:2,updatedAt:now,
+      eyeAccumMs:eyeBreakActive?0:eyeAccumMs,
+      eyeBreakActive:eyeBreakActive,
+      eyeBreakEndsAt:eyeBreakActive?eyeBreakEndsAt:null,
+      currentVideoId:(currentVideo&&!$("playerOverlay").hidden)?currentVideo.id:null,
+      videoTime:eyeBreakActive?breakVideoTime:lastVideoTime,
+      playIntent:eyeBreakActive?breakWasPlaying:videoPlayIntent,
+      playerMini:currentVideo?$("playerOverlay").classList.contains("mini"):false,
+      windowScroll:eyeBreakActive?savedWindowScroll:(window.scrollY||0),
+      playerScroll:eyeBreakActive?savedPlayerScroll:
+        ($("playerBox")?$("playerBox").scrollTop:0)
+    }));
+  }catch(e){}
+}
+function saveStateSoon(){saveState(false);}
+function loadState(){
+  try{
+    var raw=localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      var s=JSON.parse(raw);
+      if(s&&typeof s==="object")return s;
+    }
+    /* Migrate the old session-timer state once: keep only how much
+       watching had built up toward the next eye break (or a break
+       still running). The old session lock/start gate are gone. */
+    var oldRaw=localStorage.getItem(OLD_STORAGE_KEY);
+    if(!oldRaw)return null;
+    var o=JSON.parse(oldRaw);
+    if(!o||typeof o!=="object")return null;
+    var accum=0;
+    if(!o.eyeBreakActive&&isFinite(o.nextEyeBreakAt)&&isFinite(o.updatedAt)){
+      accum=EYE_EVERY_MS-(Number(o.nextEyeBreakAt)-Number(o.updatedAt));
+      accum=Math.max(0,Math.min(EYE_EVERY_MS,accum));
+    }
+    return {eyeAccumMs:accum,eyeBreakActive:!!o.eyeBreakActive,
+      eyeBreakEndsAt:isFinite(o.eyeBreakEndsAt)?Number(o.eyeBreakEndsAt):null,
+      currentVideoId:o.currentVideoId||null,videoTime:o.videoTime,
+      playIntent:!!o.playIntent,playerMini:!!o.playerMini,
+      windowScroll:o.windowScroll,playerScroll:o.playerScroll};
+  }catch(e){return null;}
+}
+function restorePersistedState(){
+  var s=loadState();
+  updateEyeMeta();
+  if(!s)return;
+  restoringState=true;
+  try{
+    eyeAccumMs=isFinite(s.eyeAccumMs)?
+      Math.max(0,Math.min(EYE_EVERY_MS,Number(s.eyeAccumMs))):0;
+    breakWasPlaying=!!s.playIntent;
+    breakVideoTime=isFinite(s.videoTime)?Math.max(0,Number(s.videoTime)):0;
+    savedWindowScroll=isFinite(s.windowScroll)?Number(s.windowScroll):0;
+    savedPlayerScroll=isFinite(s.playerScroll)?Number(s.playerScroll):0;
+    var now=Date.now();
+    if(s.eyeBreakActive&&isFinite(s.eyeBreakEndsAt)&&Number(s.eyeBreakEndsAt)>now){
+      /* Break still running: restore its paused video behind the
+         break sheet; it resumes at the same spot when time is up. */
+      eyeBreakActive=true;eyeBreakEndsAt=Number(s.eyeBreakEndsAt);
+      eyeAccumMs=0;
+      var v=s.currentVideoId?config.videos.filter(function(x){
+        return x.id===s.currentVideoId;})[0]:null;
+      if(v)openPlayer(v,{startTime:breakVideoTime,autoplay:false,
+        playIntent:breakWasPlaying,mini:!!s.playerMini,
+        playerScroll:savedPlayerScroll});
+      $("eyeOverlay").hidden=false;
+      document.body.classList.add("eyeLocked");
+      ytCommand("pauseVideo");
+      updateEyeCountdown();
+      $("eyeSheet").focus();
+    }else if(s.eyeBreakActive){
+      /* Break finished while the page was away: fresh 20 minutes. */
+      eyeAccumMs=0;
+    }
+  }finally{
+    restoringState=false;
+  }
+  lastTickAt=Date.now();
+  if(!eyeBreakActive&&eyeAccumMs>=EYE_EVERY_MS)beginEyeBreak();
+  saveState(true);
+}
+
+/* Count only active watching: time while a video is playing
+   (play intent on, not known-paused or ended). Browsing, pausing,
+   breaks and time with the page closed
+   do not count toward the next break. The per-tick cap stops a
+   sleeping tablet or a long stall from counting as watching. */
+function tick(){
+  var now=Date.now();
+  var delta=Math.min(1000,Math.max(0,now-lastTickAt));
+  lastTickAt=now;
+  if(eyeBreakActive){
+    var breakLeft=updateEyeCountdown();
+    saveStateSoon();
+    if(breakLeft<=0)finishEyeBreak();
+    return;
+  }
+  if(currentVideo&&videoPlayIntent&&lastPlayerState!==2&&
+     lastPlayerState!==0&&!$("playerOverlay").hidden){
+    eyeAccumMs+=delta;
+    if(VB_SETTINGS.eyeEnabled && eyeAccumMs>=EYE_EVERY_MS){beginEyeBreak();return;}
+    saveStateSoon();
+  }
+}
+setInterval(tick,250);
+
+function updateEyeCountdown(){
+  if(!eyeBreakActive||!eyeBreakEndsAt)return 0;
+  var remainingMs=Math.max(0,eyeBreakEndsAt-Date.now());
+  var secs=Math.ceil(remainingMs/1000);
+  $("eyeCount").textContent=secs;
+  $("eyeStatus").textContent=
+    "Look far, far away… back in "+secs+(secs===1?" second":" seconds");
+  var total=EYE_BREAK_MS;
+  var pct=total>0?Math.max(0,Math.min(100,remainingMs/total*100)):0;
+  $("eyeProgressBar").style.width=pct+"%";
+  return remainingMs;
+}
+function beginEyeBreak(){
+  if(eyeBreakActive)return;
+  var now=Date.now();
+  eyeBreakActive=true;
+  eyeAccumMs=0;
+  eyeBreakEndsAt=now+EYE_BREAK_MS;
+  breakWasPlaying=!!(currentVideo&&videoPlayIntent);
+  breakVideoTime=lastVideoTime;
+  savedWindowScroll=window.scrollY||0;
+  savedPlayerScroll=$("playerBox").scrollTop;
+  /* Only video-frame fullscreen needs leaving/restoring for the break;
+     app fullscreen stays on and the break sheet shows inside it. */
+  wasFullscreenBeforeBreak=document.fullscreenElement===$("frameWrap");
+  hideResumeBtn();
+  if(resumeCheckTimer){clearTimeout(resumeCheckTimer);resumeCheckTimer=null;}
+  /* Pausing the same iframe keeps the exact position; nothing is reloaded. */
+  ytCommand("pauseVideo");
+  safeExitFullscreen();
+  $("eyeOverlay").hidden=false;
+  document.body.classList.add("eyeLocked");
+  updateEyeMeta();updateEyeCountdown();
+  $("eyeSheet").focus();
+  saveState(true);
+}
+function finishEyeBreak(){
+  if(!eyeBreakActive)return false;
+  eyeBreakActive=false;eyeBreakEndsAt=null;
+  eyeAccumMs=0;lastTickAt=Date.now();
+  $("eyeOverlay").hidden=true;
+  document.body.classList.remove("eyeLocked");
+  window.scrollTo(0,savedWindowScroll);
+  $("playerBox").scrollTop=savedPlayerScroll;
+  var shouldResume=!!(currentVideo&&breakWasPlaying);
+  resumeFullscreen=wasFullscreenBeforeBreak;
+  wasFullscreenBeforeBreak=false;
+  saveState(true);
+  if(shouldResume){
+    ytCommand("playVideo");
+    tryRestoreFullscreen();
+    if(resumeCheckTimer)clearTimeout(resumeCheckTimer);
+    var checkResume=function(){
+      /* Still explicitly paused => autoplay was blocked; offer one tap. */
+      if(!eyeBreakActive&&currentVideo&&lastPlayerState===2)
+        showResumeBtn();
+    };
+    resumeCheckTimer=setTimeout(function(){
+      checkResume();
+      resumeCheckTimer=setTimeout(function(){resumeCheckTimer=null;checkResume();},2400);
+    },1600);
+  }else{
+    resumeFullscreen=false;
+  }
+  return true;
+}
+$("resumeBtn").addEventListener("click",function(){
+  hideResumeBtn();
+  var seekToTime=pendingSeekTime;
+  pendingSeekTime=null;pendingSeekToken++;
+  videoPlayIntent=true;
+  if(seekToTime!=null)ytCommand("seekTo",[seekToTime,true]);
+  ytCommand("playVideo");
+  tryRestoreFullscreen();
+  resumeFullscreen=false;
+  saveState(true);
+});
+document.addEventListener("keydown",function(e){
+  if(!eyeBreakActive)return;
+  if(e.key==="Tab"){
+    e.preventDefault();
+    $("eyeSheet").focus();
+  }else if(e.key==="Escape"){
+    e.preventDefault();
+  }
+});
+window.addEventListener("scroll",saveStateSoon,{passive:true});
+$("playerBox").addEventListener("scroll",saveStateSoon,{passive:true});
+window.addEventListener("pagehide",function(){saveState(true);});
+window.addEventListener("beforeunload",function(){saveState(true);});
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="hidden")saveState(true);
+});
+function renderAll(){
+  renderTexts();renderChips();renderGrid();
+}
+
+/* ================= Multi-user layer (admin-managed boxes) =================
+   CONFIG: paste after Apps Script deploy (see SETUP.md). Empty = built-in
+   298-video catalogue, everything still works offline. */
+var VB_CONFIG = { API_URL: "https://script.google.com/macros/s/AKfycby9n4p4M7N-0uSl1ipR4VZDD0BccXDS8AaAdtikrcxBrMK-CxaL2qBekXdzZeDJxJ_J/exec", CLIENT_ID: "142628468981-p467n6ihvltoclfso7ogdp3rb23875rn.apps.googleusercontent.com" };
+var VB_SETTINGS = { dailyMinutes:0, sessionMinutes:0, eyeEnabled:true, eyeEveryMinutes:20,
+  eyeBreakSeconds:30, shortsEnabled:true, searchEnabled:true, autoplayNext:false,
+  questionGate:true, questionsPerOpen:1 };
+var VB_QUESTIONS = [{"answer":0,"cat":"शिष्टाचार","options":["मायालु भएर बिस्तारै बोल्ने","चिच्याएर बोल्ने","नसुनेको जस्तो गर्ने"],"q":"आमाबुबासँग कसरी बोल्नुपर्छ?"},{"answer":1,"cat":"शिष्टाचार","options":["नमस्ते भनेर","रिसाएर ठूलो स्वरमा","धन्यवाद भनेर"],"q":"आमाबुबासँग कसरी बोल्नु हुँदैन?"},{"answer":2,"cat":"शिष्टाचार","options":["दौडेर जाने","केही नभन्ने","नमस्ते"],"q":"ठूला मानिस भेट्दा के भन्ने?"},{"answer":0,"cat":"शिष्टाचार","options":["धन्यवाद","फेरि गर भन्ने","चुप लागेर जाने"],"q":"कसैले मद्दत गर्दा के भन्ने?"},{"answer":1,"cat":"शिष्टाचार","options":["खोस्ने","कृपया, दिनुहुन्छ? भन्ने","रुने"],"q":"केही चाहिँदा कसरी माग्ने?"},{"answer":2,"cat":"शिष्टाचार","options":["बीचमै चिच्याउने","हिँडेर जाने","पालो कुर्ने र सुन्ने"],"q":"अरू बोलिरहेको बेला के गर्ने?"},{"answer":0,"cat":"शिष्टाचार","options":["माफ गर्नुहोस्","मैले होइन भन्ने","लुक्ने"],"q":"गल्ती हुँदा के भन्ने?"},{"answer":1,"cat":"शिष्टाचार","options":["ढोका थुन्ने","नमस्ते भनेर बस्न भन्ने","खेल्न दौडने"],"q":"घरमा पाहुना आउँदा के गर्ने?"},{"answer":2,"cat":"शिष्टाचार","options":["दौडँदै खाने","टिभी मात्र हेर्ने","राम्ररी बसेर खाने"],"q":"खाना खाँदा कसरी बस्ने?"},{"answer":0,"cat":"शिष्टाचार","options":["दुःख लाग्न सक्छ","खुसी लाग्छ","केही हुँदैन"],"q":"साथीको कुरा नसुन्दा साथीलाई कस्तो लाग्छ?"},{"answer":1,"cat":"सरसफाइ","options":["झन् राम्रो हुन्छ","शरीर फोहोर हुन्छ र बिरामी पर्न सकिन्छ","केही हुँदैन"],"q":"हरेक दिन आफू सफा नगरे के हुन्छ?"},{"answer":2,"cat":"सरसफाइ","options":["खेल्न जाने","खाना खाने","मुख धुने र दाँत माझ्ने"],"q":"बिहान उठेपछि पहिला के गर्ने?"},{"answer":0,"cat":"सरसफाइ","options":["हात साबुनले धुने","खुट्टा मात्र धुने","केही धुनु पर्दैन"],"q":"खाना खानुअघि के धुनुपर्छ?"},{"answer":1,"cat":"सरसफाइ","options":["सिधै खेल्न जाने","हात साबुनले धुने","खाना खाने"],"q":"शौचालय गएपछि के गर्ने?"},{"answer":2,"cat":"सरसफाइ","options":["हप्तामा एकचोटि","मन लाग्दा मात्र","बिहान र राति सुत्नुअघि"],"q":"दाँत कहिले माझ्ने?"},{"answer":0,"cat":"सरसफाइ","options":["कुहिनो वा रुमालले मुख छोप्ने","साथीतिर फर्कने","ठूलो स्वरमा हाच्छिउँ गर्ने"],"q":"हाच्छिउँ आउँदा के गर्ने?"},{"answer":1,"cat":"सरसफाइ","options":["दाँतले टोक्ने","काटेर सफा राख्ने","फोहोर खेल्ने"],"q":"नङ लामो भए के गर्ने?"},{"answer":2,"cat":"सरसफाइ","options":["भुइँमा","बाटोमा","फोहोर फाल्ने भाँडोमा"],"q":"फोहोर कहाँ फाल्ने?"},{"answer":0,"cat":"सरसफाइ","options":["साबुन र सफा पानी","फोहोर पानी","केही पनि होइन"],"q":"नुहाउँदा के प्रयोग गर्ने?"},{"answer":1,"cat":"सरसफाइ","options":["खेल्नका लागि","नाक पुछ्नका लागि","खानका लागि"],"q":"रुमाल वा टिसु केका लागि हो?"},{"answer":2,"cat":"स्क्रिन बानी","options":["आँखा झन् बलियो हुन्छ","पढ्न मन लाग्छ","आँखा थाक्छ र टाउको दुख्न सक्छ"],"q":"धेरै बेर स्क्रिन हेर्दा के हुन्छ?"},{"answer":0,"cat":"स्क्रिन बानी","options":["बन्द गरेर अर्को काम गर्ने","लुकाएर हेर्ने","रुने"],"q":"भिडियो हेर्ने समय सकिएपछि के गर्ने?"},{"answer":1,"cat":"स्क्रिन बानी","options":["हेर्दै खाने","नहेरी परिवारसँग खाने","टिभी अगाडि खाने"],"q":"खाना खाँदा स्क्रिन हेर्ने कि नहेर्ने?"},{"answer":2,"cat":"स्क्रिन बानी","options":["राम्रो निद्रा लाग्छ","छिटो निद्रा लाग्छ","निद्रा लाग्न गाह्रो हुन्छ"],"q":"सुत्नुअघि स्क्रिन हेर्दा के हुन्छ?"},{"answer":0,"cat":"स्क्रिन बानी","options":["चित्र कोर्ने वा बाहिर खेल्ने","चुप लागेर बस्ने मात्र","रुने"],"q":"स्क्रिन नहेर्ने बेला के गर्न सकिन्छ?"},{"answer":1,"cat":"स्क्रिन बानी","options":["झन् नजिकबाट हेर्ने","स्क्रिन बन्द गरेर टाढा हेर्ने","आँखा मिच्ने"],"q":"आँखा थाके के गर्ने?"},{"answer":2,"cat":"स्क्रिन बानी","options":["साथीको","आफ्नै मनले","आमाबुबाको"],"q":"ट्याब्लेट कसको अनुमति लिएर चलाउने?"},{"answer":0,"cat":"खेलौना र मिलाएर राख्ने","options":["आफ्नो ठाउँमा राख्ने","भुइँमा छोड्ने","लुकाउने"],"q":"खेलौनासँग खेलिसकेपछि के गर्ने?"},{"answer":1,"cat":"खेलौना र मिलाएर राख्ने","options":["घर राम्रो देखिन्छ","कसैले कुल्चन सक्छ","खेलौना ठूलो हुन्छ"],"q":"खेलौना भुइँमा छोड्दा के हुन सक्छ?"},{"answer":2,"cat":"खेलौना र मिलाएर राख्ने","options":["भुइँमा","ओछ्यानमुनि","किताब राख्ने ठाउँमा"],"q":"किताब पढिसकेपछि कहाँ राख्ने?"},{"answer":0,"cat":"खेलौना र मिलाएर राख्ने","options":["जुत्ता राख्ने ठाउँमा मिलाएर","बाटोको बीचमा","खेल्ने ठाउँमा"],"q":"जुत्ता घर आएपछि कहाँ राख्ने?"},{"answer":1,"cat":"खेलौना र मिलाएर राख्ने","options":["भुइँमा फाल्ने","आफ्नो ठाउँमा राख्ने","ढोकामा छोड्ने"],"q":"झोला विद्यालयबाट आएपछि के गर्ने?"},{"answer":2,"cat":"खेलौना र मिलाएर राख्ने","options":["लुकाउने","फाल्ने","आमाबुबालाई भन्ने"],"q":"खेलौना भाँचिए के गर्ने?"},{"answer":0,"cat":"खेलौना र मिलाएर राख्ने","options":["खुसी र सजिलो लाग्छ","गाह्रो मात्र लाग्छ","केही लाग्दैन"],"q":"आफ्नो कोठा मिलाउँदा कस्तो लाग्छ?"},{"answer":1,"cat":"घरको काम","options":["आमाको मात्र","आमा, बुबा र मेरो पनि","बुबाको मात्र"],"q":"घर सफा गर्ने काम कसको हो?"},{"answer":2,"cat":"घरको काम","options":["साथीको लागि","छिमेकीको लागि","मेरै राम्रोका लागि"],"q":"आमाबुबाले यो गर, यो नगर भनेर सिकाउनु कसको राम्रोका लागि हो?"},{"answer":0,"cat":"घरको काम","options":["भान्सामा लगेर राख्ने","टेबलमै छोड्ने","भुइँमा राख्ने"],"q":"खाना खाइसकेपछि थाल के गर्ने?"},{"answer":1,"cat":"घरको काम","options":["भुइँमा","धुने लुगा राख्ने ठाउँमा","ओछ्यानमा"],"q":"आफ्नो लुगा फुकालिसकेपछि कहाँ राख्ने?"},{"answer":2,"cat":"घरको काम","options":["नराम्रो काम","गाह्रो मात्र","राम्रो र रमाइलो काम"],"q":"बिरुवामा पानी हाल्नु कस्तो काम हो?"},{"answer":0,"cat":"घरको काम","options":["सानो मद्दत गर्ने","झन् फोहोर गर्ने","चिच्याउने"],"q":"आमाले काम गरिरहेको बेला के गर्न सकिन्छ?"},{"answer":1,"cat":"घरको काम","options":["आमाको मात्र","म आफैँले पनि गर्न सक्छु","कसैको पनि होइन"],"q":"ओछ्यान मिलाउनु कसको काम हो?"},{"answer":0,"cat":"इमानदारी","options":["सबैले विश्वास गर्छन्","झुट बोल्न सजिलो हुन्छ","कसैले सुन्दैन"],"q":"साँचो बोल्नु किन राम्रो हो?"},{"answer":1,"cat":"इमानदारी","options":["अरूले गर्‍यो भन्ने","साँचो भनेर माफी माग्ने","लुकाउने"],"q":"आफूले गल्ती गरे के भन्ने?"},{"answer":2,"cat":"इमानदारी","options":["लुकाएर लिने","खोस्ने","सोधेर माग्ने"],"q":"साथीको खेलौना मन परे के गर्ने?"},{"answer":0,"cat":"इमानदारी","options":["आमाबुबा वा गुरुज्यूलाई दिने","लुकाएर राख्ने","खेलौना किन्ने"],"q":"बाटोमा पैसा भेटे के गर्ने?"},{"answer":1,"cat":"इमानदारी","options":["झुट बोल्ने","साथीलाई बधाई भन्ने","रिसाउने"],"q":"खेलमा हार्दा के गर्ने?"},{"answer":2,"cat":"इमानदारी","options":["बिर्सने","अर्को वाचा गर्ने","वाचा पूरा गर्ने"],"q":"वाचा गरेपछि के गर्नुपर्छ?"},{"answer":0,"cat":"इमानदारी","options":["नबुझेको साँचो भनेर सोध्ने","बुझेको जस्तो गर्ने","चुप लाग्ने"],"q":"नबुझेको कुरा के गर्ने?"},{"answer":1,"cat":"दया र बाँडचुँड","options":["खेल बिग्रन्छ","दुवैलाई रमाइलो हुन्छ","साथी जान्छ"],"q":"साथीसँग खेलौना बाँड्दा के हुन्छ?"},{"answer":2,"cat":"दया र बाँडचुँड","options":["हाँस्ने","दौडेर जाने","मद्दत गरेर गुरुज्यूलाई बोलाउने"],"q":"साथी लडेर रोए के गर्ने?"},{"answer":0,"cat":"दया र बाँडचुँड","options":["नमस्ते भनेर सँगै खेल्न बोलाउने","एक्लै छोड्ने","केही नभन्ने"],"q":"नयाँ साथी विद्यालयमा आए के गर्ने?"},{"answer":1,"cat":"दया र बाँडचुँड","options":["एक्लै खाने","आफ्नो खाजा बाँड्ने","हाँस्ने"],"q":"साथीले खाजा बिर्से के गर्न सकिन्छ?"},{"answer":2,"cat":"दया र बाँडचुँड","options":["खुसी लाग्छ","केही हुँदैन","मन दुख्छ"],"q":"कसैलाई नराम्रो शब्द भन्दा कस्तो लाग्छ?"},{"answer":0,"cat":"दया र बाँडचुँड","options":["ठूला मानिसलाई बोलाएर मद्दत गर्ने","दौडेर जाने","हेरेर बस्ने"],"q":"वृद्ध मानिसलाई बाटो काट्न गाह्रो भए के गर्ने?"},{"answer":1,"cat":"दया र बाँडचुँड","options":["नराम्रो छ भन्ने","वाह, राम्रो छ भन्ने","केही नभन्ने"],"q":"साथीको चित्र राम्रो भए के भन्ने?"},{"answer":2,"cat":"दया र बाँडचुँड","options":["खेल बिग्रन्छ","साथी रिसाउँछ","सबैले खेल्न पाउँछन्"],"q":"पालो कुर्दा के हुन्छ?"},{"answer":0,"cat":"सुरक्षा","options":["दायाँबायाँ हेर्ने","दौडने","आँखा बन्द गर्ने"],"q":"बाटो काट्नुअघि के गर्ने?"},{"answer":1,"cat":"सुरक्षा","options":["जहाँ मन लाग्यो त्यहीँबाट","जेब्रा क्रसिङबाट","गाडीको बीचबाट"],"q":"बाटो कहाँबाट काट्ने?"},{"answer":2,"cat":"सुरक्षा","options":["टाढा बस्ने","ठूलालाई बोलाउने","खेल्ने"],"q":"आगो नजिक के गर्नु हुँदैन?"},{"answer":0,"cat":"सुरक्षा","options":["ठूला मानिसलाई सोध्ने","सिधै छुने","पानी हाल्ने"],"q":"तातो भाँडा छुनुअघि के गर्ने?"},{"answer":1,"cat":"सुरक्षा","options":["खाने","नलिने र आमाबुबालाई भन्ने","सँगै जाने"],"q":"नचिनेको मानिसले मिठाइ दिए के गर्ने?"},{"answer":2,"cat":"सुरक्षा","options":["सँगै जाने","खेल्न जाने","नजाने र ठूलालाई भन्ने"],"q":"नचिनेको मानिसले सँगै हिँड भन्दा के गर्ने?"},{"answer":0,"cat":"सुरक्षा","options":["ठूला मानिससँग मात्र","एक्लै गहिरो पानीमा","दौडँदै"],"q":"पानी भएको ठाउँमा खेल्दा कसरी खेल्ने?"},{"answer":1,"cat":"सुरक्षा","options":["टोपी मात्र","हेल्मेट","केही पनि होइन"],"q":"साइकल चलाउँदा के लगाउने?"},{"answer":2,"cat":"सुरक्षा","options":["छुने","पानी हाल्ने","नछुने र ठूलालाई भन्ने"],"q":"बिजुलीको तार वा सकेट के गर्ने?"},{"answer":0,"cat":"सुरक्षा","options":["त्यहीँ बसेर ठूला मानिसलाई खोज्ने","दौडँदै जाने","लुक्ने"],"q":"हराए भने के गर्ने?"},{"answer":1,"cat":"प्रकृति र जनावर","options":["खेलौना","सफा हावा र छाया","मिठाइ"],"q":"रुखले हामीलाई के दिन्छ?"},{"answer":2,"cat":"प्रकृति र जनावर","options":["ढुङ्गा हान्ने","पुच्छर तान्ने","माया गरेर बिस्तारै छुने"],"q":"कुकुर वा बिरालोलाई कसरी व्यवहार गर्ने?"},{"answer":0,"cat":"प्रकृति र जनावर","options":["टाढाबाट हेर्ने","समात्न दौडने","ढुङ्गा हान्ने"],"q":"चरा देख्दा के गर्ने?"},{"answer":1,"cat":"प्रकृति र जनावर","options":["सबै फूल टिप्ने","फूललाई हेरेर रमाउने","फूल कुल्चने"],"q":"फूल टिप्नु भन्दा के राम्रो हो?"},{"answer":2,"cat":"प्रकृति र जनावर","options":["चकलेट","प्लास्टिक","जनावरले खाने खाना र पानी"],"q":"जनावरलाई खाना दिँदा के दिने?"},{"answer":0,"cat":"प्रकृति र जनावर","options":["पानी पाएर हुर्कन्छ","सुक्छ","भाग्छ"],"q":"वर्षा हुँदा बिरुवालाई के हुन्छ?"},{"answer":1,"cat":"प्रकृति र जनावर","options":["कुल्चने","बाटो छोडिदिने","पानी हाल्ने"],"q":"कमिला हिँडेको देख्दा के गर्ने?"},{"answer":2,"cat":"विद्यालय र पढाइ","options":["बिहान हतारमा","विद्यालय पुगेपछि","अघिल्लो राति"],"q":"विद्यालय जानुअघि झोला कहिले मिलाउने?"},{"answer":0,"cat":"विद्यालय र पढाइ","options":["ध्यान दिएर सुन्ने","साथीसँग कुरा गर्ने","खेल्ने"],"q":"गुरुज्यूले पढाउँदा के गर्ने?"},{"answer":1,"cat":"विद्यालय र पढाइ","options":["भोलि बिहान हतारमा","घर आएर समयमा गर्ने","नगर्ने"],"q":"गृहकार्य कहिले गर्ने?"},{"answer":2,"cat":"विद्यालय र पढाइ","options":["छोड्ने","रुने","गुरुज्यूलाई सोध्ने"],"q":"नबुझेको पाठ के गर्ने?"},{"answer":0,"cat":"विद्यालय र पढाइ","options":["बिस्तारै बुझेर पढ्ने","पाना च्यात्ने","फाल्ने"],"q":"किताब कसरी पढ्ने?"},{"answer":1,"cat":"विद्यालय र पढाइ","options":["बिर्सन्छ","धेरै कुरा सिकिन्छ","थाकिन्छ मात्र"],"q":"हरेक दिन थोरै पढ्दा के हुन्छ?"},{"answer":2,"cat":"विद्यालय र पढाइ","options":["हाँस्ने","एक्लै पढ्ने","मद्दत गर्ने"],"q":"साथीले पढ्न नसके के गर्ने?"},{"answer":0,"cat":"खाना र स्वास्थ्य","options":["शक्ति आउँछ र पढ्न मन लाग्छ","निद्रा मात्र लाग्छ","केही हुँदैन"],"q":"बिहानको खाजा खाँदा के हुन्छ?"},{"answer":1,"cat":"खाना र स्वास्थ्य","options":["मिठाइ मात्र","तरकारी, फलफूल र दालभात","चिप्स मात्र"],"q":"कुन खाना शरीरका लागि राम्रो हो?"},{"answer":0,"cat":"खाना र स्वास्थ्य","options":["तिर्खा लाग्दा मात्र होइन, दिनभरि बिस्तारै","हप्तामा एकचोटि","खेल्दा मात्र"],"q":"पानी कहिले पिउने?"},{"answer":2,"cat":"खाना र स्वास्थ्य","options":["दाँत बलियो हुन्छ","पेट राम्रो हुन्छ","दाँत दुख्न सक्छ"],"q":"धेरै मिठाइ खाँदा के हुन्छ?"},{"answer":0,"cat":"खाना र स्वास्थ्य","options":["पेट भरिने गरी बिस्तारै खाने","धेरै धेरै खाने","नखाने"],"q":"खाना कति खाने?"},{"answer":1,"cat":"खाना र स्वास्थ्य","options":["कमजोर हुन्छ","शरीर बलियो र मन खुसी हुन्छ","निद्रा लाग्दैन"],"q":"बाहिर खेल्दा शरीरलाई के फाइदा हुन्छ?"},{"answer":2,"cat":"खाना र स्वास्थ्य","options":["राति धेरै स्क्रिन हेर्ने","ढिलो सुत्ने","समयमा सुत्ने"],"q":"राम्रो निद्राका लागि के गर्ने?"},{"answer":0,"cat":"भावना","options":["लामो सास फेरेर बिस्तारै बोल्ने","चिच्याउने","सामान फाल्ने"],"q":"रिस उठ्दा के गर्ने?"},{"answer":1,"cat":"भावना","options":["लुक्ने","आमाबुबालाई भन्ने","रिसाउने"],"q":"मन दुःखी हुँदा के गर्न सकिन्छ?"},{"answer":2,"cat":"भावना","options":["एक्लै लुक्ने","रुने मात्र","ठूला मानिसलाई भन्ने"],"q":"डर लाग्दा के गर्ने?"},{"answer":0,"cat":"भावना","options":["मुस्कान र राम्रो कुरा","रिस","चिच्याहट"],"q":"खुसी हुँदा के बाँड्न सकिन्छ?"},{"answer":1,"cat":"भावना","options":["नरोऊ भन्ने मात्र","के भयो, मद्दत गरूँ? भन्ने","हाँस्ने"],"q":"साथी रोइरहेको देख्दा के भन्ने?"},{"answer":2,"cat":"कृतज्ञता","options":["केही नभन्ने","फेरि बनाऊ भन्ने","धन्यवाद आमा"],"q":"आमाले खाना बनाइदिँदा के भन्ने?"},{"answer":0,"cat":"कृतज्ञता","options":["धन्यवाद बुबा, रमाइलो भयो","अझै चाहियो भन्ने मात्र","चुप लाग्ने"],"q":"बुबाले खेल्न लैजाँदा के भन्ने?"},{"answer":1,"cat":"कृतज्ञता","options":["केही पनि होइन","धन्यवाद भन्ने भावना","रिस"],"q":"गुरुज्यूले सिकाउँदा मनमा के राख्ने?"},{"answer":2,"cat":"कृतज्ञता","options":["केही नभन्ने","अझै देऊ भन्ने","धन्यवाद"],"q":"हामीलाई खाना दिने किसानलाई के भन्नुपर्छ?"},{"answer":0,"cat":"वातावरण","options":["फोहोर फाल्ने भाँडोमा","नदीमा","बाटोमा"],"q":"प्लास्टिकको झोला कहाँ फाल्ने?"},{"answer":1,"cat":"वातावरण","options":["खेल्नका लागि मात्र","सबैलाई पानी चाहिन्छ","केहीका लागि होइन"],"q":"पानी किन जोगाउने?"},{"answer":2,"cat":"वातावरण","options":["बालिराख्ने","झन् बाल्ने","निभाउने"],"q":"कोठाबाट निस्कँदा बत्ती के गर्ने?"},{"answer":0,"cat":"वातावरण","options":["हावा सफा हुन्छ र चराले घर पाउँछन्","बाटो बिग्रन्छ","केही हुँदैन"],"q":"नयाँ रुख रोप्दा के हुन्छ?"}];
+var VB_BOX_ID = (function(){ try{
+  var q=new URLSearchParams(location.search).get("box");
+  if(q){ localStorage.setItem("vb-box-id",q); return q; }
+  return localStorage.getItem("vb-box-id")||"";
+}catch(e){ return ""; } })();
+
+function vbShuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+vbShuffle(config.videos); /* fresh order every open */
+
+function vbApplySettings(st){
+  if(!st) return;
+  for(var k in VB_SETTINGS){ if(st[k]!==undefined && st[k]!==null && st[k]!=="") VB_SETTINGS[k]=st[k]; }
+  EYE_EVERY_MS = Math.max(1,Number(VB_SETTINGS.eyeEveryMinutes)||20)*60*1000;
+  EYE_BREAK_MS = Math.max(5,Number(VB_SETTINGS.eyeBreakSeconds)||30)*1000;
+  var shortsBtn=document.querySelector('[data-view="shorts"]');
+  if(shortsBtn) shortsBtn.style.display = VB_SETTINGS.shortsEnabled? "" : "none";
+  var sb=$("searchBox"); if(sb) sb.style.display = VB_SETTINGS.searchEnabled? "" : "none";
+  if(!VB_SETTINGS.shortsEnabled && currentView==="shorts") currentView="home";
+}
+function vbLoadBackend(){
+  if(!VB_CONFIG.API_URL || !VB_BOX_ID) return;
+  fetch(VB_CONFIG.API_URL+"?action=getBox&box="+encodeURIComponent(VB_BOX_ID))
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(!d || !d.ok || !d.videos || !d.videos.length) return; /* keep fallback */
+      config.videos = vbShuffle(d.videos.map(function(v){
+        return {id:v.id,title:v.title,cat:v.cat||"Stories",
+                src:(v.channel||"")+(v.duration?" · "+v.duration:"")}; }));
+      if(d.channels && d.channels.length) config.channels=d.channels;
+      if(d.categories && d.categories.length)
+        config.categories=d.categories.map(function(c){return typeof c==="string"?{name:c}:c;});
+      if(d.questions && d.questions.length) VB_QUESTIONS=d.questions;
+      vbApplySettings(d.settings);
+      renderAll(); vbGateMaybe(true);
+    }).catch(function(){ /* offline: built-in catalogue stays */ });
+}
+
+/* ---- minutes limit (active watching) ---- */
+var vbSessionStart=Date.now(), vbWatchedMs=0, vbLastMinTick=Date.now(), vbMinutesLocked=false;
+function vbDayKey(){ return "vb-min-"+(VB_BOX_ID||"default")+"-"+new Date().toDateString(); }
+function vbTodayMs(){ try{ return Number(localStorage.getItem(vbDayKey()))||0; }catch(e){ return 0; } }
+function vbMinutesTick(){
+  var now=Date.now(), delta=Math.min(1000,Math.max(0,now-vbLastMinTick)); vbLastMinTick=now;
+  if(vbMinutesLocked) return;
+  var watching = currentVideo && videoPlayIntent && lastPlayerState!==2 && lastPlayerState!==0 && !$("playerOverlay").hidden && !eyeBreakActive;
+  if(watching){
+    vbWatchedMs+=delta;
+    try{ localStorage.setItem(vbDayKey(), String(vbTodayMs()+delta)); }catch(e){}
+  }
+  var daily=Number(VB_SETTINGS.dailyMinutes)||0, session=Number(VB_SETTINGS.sessionMinutes)||0;
+  if((daily>0 && vbTodayMs()>=daily*60000) || (session>0 && vbWatchedMs>=session*60000)){
+    vbMinutesLocked=true; try{ytCommand("pauseVideo");}catch(e){}
+    $("minutesOverlay").hidden=false;
+  }
+}
+setInterval(vbMinutesTick,500);
+
+/* ---- question gate ---- */
+var vbGateNeeded=0, vbGateDone=0, vbGateCurrent=null, vbGatePassed=false;
+function vbSeenKey(){ return "vb-qseen-"+(VB_BOX_ID||"default"); }
+function vbPickQuestion(){
+  var seen=[]; try{ seen=JSON.parse(localStorage.getItem(vbSeenKey())||"[]"); }catch(e){}
+  var pool=VB_QUESTIONS.map(function(q,i){return i;}).filter(function(i){return seen.indexOf(i)<0;});
+  if(!pool.length){ seen=[]; pool=VB_QUESTIONS.map(function(q,i){return i;});
+    try{localStorage.setItem(vbSeenKey(),"[]");}catch(e){} }
+  var idx=pool[Math.floor(Math.random()*pool.length)];
+  try{ seen.push(idx); localStorage.setItem(vbSeenKey(),JSON.stringify(seen)); }catch(e){}
+  return VB_QUESTIONS[idx];
+}
+function vbGateShow(){
+  vbGateCurrent=vbPickQuestion(); if(!vbGateCurrent){ vbGatePass(); return; }
+  $("gateProgress").textContent = vbGateNeeded>1 ? ("प्रश्न "+(vbGateDone+1)+" / "+vbGateNeeded) : "एउटा प्रश्नको जवाफ देऊ, अनि भिडियो हेर ⭐";
+  $("gateQ").textContent=vbGateCurrent.q;
+  $("gateMsg").textContent="";
+  var opts=vbGateCurrent.options.map(function(o,i){return {o:o,i:i};});
+  vbShuffle(opts);
+  $("gateOpts").innerHTML=opts.map(function(x){
+    return '<button type="button" data-opt="'+x.i+'" style="font-size:19px;padding:15px 18px;border-radius:16px;border:2px solid #d0d7ff;background:#f4f6ff;cursor:pointer;text-align:left;color:#111">'+esc(x.o)+'</button>';
+  }).join("");
+  Array.prototype.forEach.call($("gateOpts").querySelectorAll("button"),function(b){
+    b.addEventListener("click",function(){
+      if(Number(b.getAttribute("data-opt"))===Number(vbGateCurrent.answer)){
+        b.style.background="#d9f5d9"; b.style.borderColor="#2e8b2e";
+        $("gateMsg").textContent="स्याबास! ⭐ सही जवाफ!";
+        vbGateDone++;
+        setTimeout(function(){ if(vbGateDone>=vbGateNeeded) vbGatePass(); else vbGateShow(); },900);
+      }else{
+        b.style.background="#ffe3e3"; b.style.borderColor="#e57373";
+        $("gateMsg").style.color="#c62828";
+        $("gateMsg").textContent="फेरि सोच त 🤔 अर्को जवाफ रोज।";
+        setTimeout(function(){$("gateMsg").style.color="#2e8b2e";},1600);
+      }
+    });
+  });
+  $("gateOverlay").hidden=false;
+}
+function vbGatePass(){ vbGatePassed=true; $("gateOverlay").hidden=true; }
+function vbGateMaybe(fromBackend){
+  if(vbGatePassed) return;
+  if(!VB_SETTINGS.questionGate || !VB_QUESTIONS.length){ vbGatePass(); return; }
+  if(fromBackend && vbGateNeeded>0) return; /* already asking with built-ins */
+  vbGateNeeded=Math.max(1,Math.min(5,Number(VB_SETTINGS.questionsPerOpen)||1));
+  vbGateDone=0; vbGateShow();
+}
+
+/* ---- smart search: fuzzy + synonyms, never nothing-found ---- */
+var VB_SYN={rocket:["space","nasa","launch"],रकेट:["space","rocket"],space:["nasa","astrum","planet","moon","mars"],
+  अन्तरिक्ष:["space"],moon:["luna","चन्द्रमा"],चन्द्रमा:["moon"],train:["rail","scmaglev"],रेल:["train"],
+  plane:["airplane","flight","origami"],हवाईजहाज:["plane","flight"],कागज:["origami","paper"],
+  origami:["paper","fold"],गणित:["math","number"],math:["number","decimal"],कथा:["story","stories"],
+  story:["stories","disney"],पृथ्वी:["earth"],earth:["planet","ocean"],समुद्र:["ocean","sea"],
+  ocean:["sea","deep"],जनावर:["animal","nat geo"],animal:["wild","nature"],गीत:["song","music","nepali"],
+  song:["music","rhyme"],नेपाली:["nepali"],yoga:["movement","cosmic"],car:["engineering","vehicle"],
+  गाडी:["car","train"],bridge:["engineering"],पुल:["bridge"],body:["human","operation"],शरीर:["body"]};
+function vbSearch(q){
+  q=(q||"").toLowerCase().trim(); if(!q) return config.videos;
+  var terms=[q].concat(VB_SYN[q]||[]);
+  q.split(/\s+/).forEach(function(w){ if(VB_SYN[w]) terms=terms.concat(VB_SYN[w]); });
+  var scored=config.videos.map(function(v){
+    var hay=(v.title+" "+channelOf(v)+" "+v.cat).toLowerCase(), score=0;
+    terms.forEach(function(t){ if(hay.indexOf(t)>=0) score+= (t===q?10:4); });
+    q.split(/\s+/).forEach(function(w){ if(w.length>2 && hay.indexOf(w)>=0) score+=3; });
+    /* fuzzy: shared letters for typos */
+    if(!score){ var tw=q.replace(/[^a-z0-9]/g,"");
+      if(tw.length>3){ var common=0; for(var i=0;i<tw.length;i++) if(hay.indexOf(tw[i])>=0) common++;
+        score=common/tw.length; } }
+    return {v:v,score:score};
+  }).sort(function(a,b){return b.score-a.score;});
+  var hits=scored.filter(function(x){return x.score>=3;}).map(function(x){return x.v;});
+  if(hits.length) return hits;
+  return scored.slice(0,24).map(function(x){return x.v;}); /* likely videos */
+}
+
+vbApplySettings(null);
+renderAll();
+restorePersistedState();
+vbGateMaybe(false);
+vbLoadBackend();
+tick();
+</script>
+<div id="toast" hidden></div>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body>
+</html>
