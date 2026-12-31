@@ -188,8 +188,10 @@ function loadBoxes(retry){
     renderBoxList();
   }).catch(function(e){
     if(!retry && /token|auth|sign|expired|invalid/i.test(e.message)){
-      $("boxList").innerHTML='<p class="err">Session expired — tap Sign in again above, no need to sign out.</p>';
-      $("loginCard").hidden=false; initGoogle(); return;
+      $("boxList").innerHTML='<p class="err">Session expired — sign in again:</p><div id="gBtn2"></div>';
+      $("loginCard").hidden=false; initGoogle();
+      if(window.google&&google.accounts){google.accounts.id.renderButton($("gBtn2"),{theme:"outline",size:"large",text:"signin_with"});google.accounts.id.prompt();}
+      window.scrollTo(0,0); return;
     }
     if(!retry){ setTimeout(function(){loadBoxes(true);},1500); return; }
     $("boxList").innerHTML='<p class="err">Could not load boxes: '+esc(e.message)+' <button class="secondary" onclick="loadBoxes()">Retry</button></p>';
